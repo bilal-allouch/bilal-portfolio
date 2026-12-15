@@ -1,5 +1,5 @@
 /* ================================================================
-   SCRIPT.JS — Portfolio Bilal Allouch
+   SCRIPT.JS | Portfolio Bilal Allouch
    ----------------------------------------------------------------
      1. Helpers utilitaires
      2. Thème (sombre / clair)

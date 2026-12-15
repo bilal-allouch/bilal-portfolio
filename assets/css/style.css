@@ -1,12 +1,12 @@
 /* ================================================================
-   STYLE.CSS — Portfolio Bilal Allouch
+   STYLE.CSS | Portfolio Bilal Allouch
    ----------------------------------------------------------------
    APPROCHE : MOBILE-FIRST
 
    STRUCTURE :
      1. Reset & Variables CSS
      2. Styles globaux
-     3. BASE — Mobile (320px+)
+     3. BASE | Mobile (320px+)
      4. TABLETTE (min-width: 640px)
      5. TABLETTE LARGE (min-width: 768px)
      6. DESKTOP (min-width: 1024px)
@@ -106,7 +106,7 @@ main, section {
 .skip-link:focus { top: 16px; }
 
 /* ================================================================
-   4. BASE — MOBILE (320px+)
+   4. BASE | MOBILE (320px+)
 ================================================================ */
 
 /* ===================
@@ -327,7 +327,7 @@ html[data-theme="light"] .mobile-card {
 }
 
 /* ===================
-   HERO — Mobile
+   HERO | Mobile
 =================== */
 .hero {
   padding-top: 22px;
@@ -428,7 +428,7 @@ html[data-theme="light"] .mobile-card {
 }
 
 /* ===================
-   ABOUT — Mobile
+   ABOUT | Mobile
 =================== */
 .about {
   padding-top: 70px;
@@ -488,7 +488,7 @@ html[data-theme="light"] .mobile-card {
 .stat p { color: var(--muted); font-size: 14px; }
 
 /* ===================
-   EXPERIENCE — Mobile
+   EXPERIENCE | Mobile
 =================== */
 .experience {
   padding: 80px 0;
@@ -613,7 +613,7 @@ html[data-theme="light"] .experience-tags .tag {
 }
 
 /* ===================
-   SKILLS — Mobile
+   SKILLS | Mobile
 =================== */
 .skills { padding: 80px 0; }
 
@@ -670,7 +670,7 @@ html[data-theme="light"] .chip { background: rgba(255, 255, 255, 0.65); }
 .chip:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.1); }
 
 /* ===================
-   PROJECTS — Mobile
+   PROJECTS | Mobile
 =================== */
 .projects { padding: 80px 0; }
 
@@ -883,7 +883,7 @@ html[data-theme="light"] .project-tags .tag {
 .arrow-btn:hover { background: var(--panel-2); transform: translateY(-1px); }
 
 /* ===================
-   CONTACT — Mobile
+   CONTACT | Mobile
 =================== */
 .contact { padding: 80px 0; }
 .contact-head { text-align: center; margin-bottom: 40px; }

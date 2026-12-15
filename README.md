@@ -1,4 +1,4 @@
-# Bilal Allouch — Portfolio
+# Bilal Allouch | Portfolio
 
 Portfolio personnel développé en HTML / CSS / JavaScript, hébergé sur GitHub Pages.
 
@@ -10,12 +10,12 @@ Recherche une **alternance de 3 ans à partir de septembre 2026** en développem
 
 ## Sections du portfolio
 
-- **Accueil** — Présentation rapide et liens de contact
-- **À propos** — Profil technique et parcours
-- **Expérience** — Stage CESI LINEACT / Projet VLF4EU
-- **Compétences** — Stack technique complète
-- **Projets** — Projets distinctifs, personnels, académiques A1 et A2
-- **Contact** — Coordonnées et réseaux
+- **Accueil** : Présentation rapide et liens de contact
+- **À propos** : Profil technique et parcours
+- **Expérience** : Stage CESI LINEACT / Projet VLF4EU
+- **Compétences** : Stack technique complète
+- **Projets** : Projets distinctifs, personnels, académiques A1 et A2
+- **Contact** : Coordonnées et réseaux
 
 ## Fonctionnalités
 
@@ -88,9 +88,9 @@ GitHub Pages met automatiquement le site à jour après chaque push.
 
 - **Email** : bilalallouch20@hotmail.com
 - **GitHub** : [github.com/bilal-allouch](https://github.com/bilal-allouch)
-- **LinkedIn** : [linkedin.com/in/bilalallouch](https://linkedin.com/in/bilalallouch)
+- **LinkedIn** : [linkedin.com/in/bilal-allouch](https://www.linkedin.com/in/bilal-allouch)
 - **Vimeo** : [vimeo.com/user249616007](https://vimeo.com/user249616007)
 
 ## Auteur
 
-**Bilal Allouch** — Étudiant ingénieur informatique, CESI Rouen
+**Bilal Allouch** | Étudiant ingénieur informatique, CESI Rouen
