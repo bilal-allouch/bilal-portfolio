@@ -367,64 +367,69 @@
               <span data-i18n="projectsTitle">Projets</span>
             </h2>
 
-            <div class="projects-tabs" role="tablist" aria-label="Filtrer les projets">
+            <div class="projects-tabs" role="tablist" aria-label="Filtrer les projets par domaine">
               <button class="tab is-active" type="button" role="tab"
-                data-project-tab="dist" aria-selected="true" aria-controls="group-dist"
-                data-i18n="projectsTabDist">DIST</button>
+                data-project-tab="hackathon" aria-selected="true" aria-controls="group-hackathon"
+                data-i18n="tabHackathon">Hackathon</button>
 
               <button class="tab" type="button" role="tab"
-                data-project-tab="indi" aria-selected="false" aria-controls="group-indi"
-                data-i18n="projectsTabIndi">INDI</button>
+                data-project-tab="dev" aria-selected="false" aria-controls="group-dev"
+                data-i18n="tabDev">Développement logiciel</button>
 
               <button class="tab" type="button" role="tab"
-                data-project-tab="a1" aria-selected="false" aria-controls="group-a1"
-                data-i18n="projectsTabA1">A1</button>
+                data-project-tab="web" aria-selected="false" aria-controls="group-web"
+                data-i18n="tabWeb">Web</button>
 
               <button class="tab" type="button" role="tab"
-                data-project-tab="a2" aria-selected="false" aria-controls="group-a2"
-                data-i18n="projectsTabA2">A2</button>
+                data-project-tab="reseau" aria-selected="false" aria-controls="group-reseau"
+                data-i18n="tabNetwork">Réseaux &amp; cybersécurité</button>
+
+              <button class="tab" type="button" role="tab"
+                data-project-tab="embarque" aria-selected="false" aria-controls="group-embarque"
+                data-i18n="tabEmbedded">Embarqué &amp; IoT</button>
+
+              <button class="tab" type="button" role="tab"
+                data-project-tab="data" aria-selected="false" aria-controls="group-data"
+                data-i18n="tabData">Data &amp; simulation</button>
             </div>
           </div>
 
           <p class="projects-subtitle" data-i18n="projectsSubtitle">
-            Sélection de projets académiques et personnels.
+            Projets académiques, personnels et de hackathon, classés par domaine.
           </p>
         </div>
 
-        <!-- ===== GROUPE DIST ===== -->
-        <div class="projects-group" id="group-dist" data-project-group="dist" role="tabpanel">
-          <div class="projects-banner">
-            <h3 class="projects-group-title" data-i18n="distTitle">Projet Distinctif | Hackathon</h3>
-            <p class="projects-group-desc" data-i18n="distDesc">Projets réalisés lors d'un hackathon sur des problématiques réelles.</p>
+        <!-- ===== HACKATHON ===== -->
+        <div class="projects-group" id="group-hackathon" data-project-group="hackathon" role="tabpanel">
+          <div class="projects-banner projects-banner--featured">
+            <h3 class="projects-group-title" data-i18n="groupHackathonTitle">Hack4Good | ADEME</h3>
+            <p class="projects-group-desc" data-i18n="groupHackathonDesc">24 h pour concevoir et livrer une solution, avec une équipe formée sur place.</p>
           </div>
 
-          <div class="projects-row" data-project-row="dist" role="list" aria-label="Projets Distinctifs">
+          <div class="projects-row" data-project-row="hackathon" role="list" aria-label="Projets Hackathon">
 
             <!-- EcoPrompt -->
             <article class="project-card" role="listitem">
               <div class="project-media">
-                <!-- Image à placer : assets/img/projects/dist/ecoprompt.jpg -->
-                <img src="assets/img/projects/dist/ecoprompt.jpg"
-                  alt="EcoPrompt : Analyse impact environnemental IA"
-                  width="400" height="170" />
+                <img src="assets/img/projects/hackathon/ecoprompt.jpg"
+                  alt="EcoPrompt" width="400" height="170" loading="lazy" />
               </div>
-
               <div class="project-body">
-                <h4 class="project-title" data-i18n="pDistEcoPromptTitle">EcoPrompt : Impact environnemental de l'IA</h4>
-                <p class="project-meta" data-i18n="pDistEcoPromptMeta">HTML / CSS / JavaScript</p>
-                <p class="project-desc" data-i18n="pDistEcoPromptDesc">Outil web développé lors du Hackathon Hack4Good/ADEME pour analyser l'impact énergétique et environnemental des prompts envoyés aux modèles d'IA.</p>
-
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/HACK4GOOD"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeHackathon">Hackathon 24 h</span>
                 </div>
-
+                <h4 class="project-title" data-i18n="pEcoPromptTitle">EcoPrompt</h4>
+                <p class="project-meta" data-i18n="pEcoPromptMeta">HTML, CSS, JavaScript</p>
+                <p class="project-desc" data-i18n="pEcoPromptDesc">Outil web qui estime l'impact énergétique et carbone d'un prompt envoyé à une IA, pour encourager un usage plus sobre.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/HACK4GOOD" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de EcoPrompt sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
                 <div class="project-tags">
                   <span class="tag">HTML</span>
                   <span class="tag">CSS</span>
                   <span class="tag">JavaScript</span>
-                  <span class="tag">Hackathon</span>
-                  <span class="tag">CO₂</span>
                 </div>
               </div>
             </article>
@@ -432,296 +437,381 @@
             <!-- NeuroChat -->
             <article class="project-card" role="listitem">
               <div class="project-media">
-                <!-- Image à placer : assets/img/projects/dist/neurochat.jpg -->
-                <img src="assets/img/projects/dist/neurochat.jpg"
-                  alt="NeuroChat : Adaptation dynamique de modèle IA"
-                  width="400" height="170" />
+                <img src="assets/img/projects/hackathon/neurochat.jpg"
+                  alt="NeuroChat" width="400" height="170" loading="lazy" />
               </div>
-
               <div class="project-body">
-                <h4 class="project-title" data-i18n="pDistNeuroChatTitle">NeuroChat : Adaptation Dynamique de Modèle d'IA</h4>
-                <p class="project-meta" data-i18n="pDistNeuroChatMeta">Python / Gemini API / CustomTkinter</p>
-                <p class="project-desc" data-i18n="pDistNeuroChatDesc">Assistant conversationnel sélectionnant automatiquement le modèle Gemini optimal selon la complexité du prompt (score 0–100). Moteur d'analyse multi-critères avec fallback automatique.</p>
-
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/Neipee/adaptation-dynamique-de-mod-le-d-ia"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeHackathon">Hackathon 24 h</span>
                 </div>
-
+                <h4 class="project-title" data-i18n="pNeuroChatTitle">NeuroChat</h4>
+                <p class="project-meta" data-i18n="pNeuroChatMeta">Python, API Gemini, CustomTkinter</p>
+                <p class="project-desc" data-i18n="pNeuroChatDesc">Assistant qui choisit automatiquement le modèle Gemini adapté à la complexité de chaque question (score de 0 à 100), avec bascule automatique en cas d'échec.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/Neipee/adaptation-dynamique-de-mod-le-d-ia" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de NeuroChat sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
                 <div class="project-tags">
                   <span class="tag">Python</span>
-                  <span class="tag">Gemini API</span>
-                  <span class="tag">CustomTkinter</span>
-                  <span class="tag">Hackathon</span>
-                  <span class="tag">IA</span>
+                  <span class="tag">Gemini</span>
+                  <span class="tag" data-i18n="tagAI">IA</span>
                 </div>
               </div>
             </article>
 
           </div>
 
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Distinctifs">
-            <button class="arrow-btn" type="button" data-project-prev="dist" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="dist" aria-label="Suivant">›</button>
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Hackathon">
+            <button class="arrow-btn" type="button" data-project-prev="hackathon" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="hackathon" aria-label="Suivant">›</button>
           </div>
         </div>
 
-        <!-- ===== GROUPE INDI ===== -->
-        <div class="projects-group is-hidden" id="group-indi" data-project-group="indi" role="tabpanel">
+        <!-- ===== DÉVELOPPEMENT LOGICIEL ===== -->
+        <div class="projects-group is-hidden" id="group-dev" data-project-group="dev" role="tabpanel">
           <div class="projects-banner">
-            <h3 class="projects-group-title" data-i18n="indiTitle">Individuel | Projets personnels</h3>
-            <p class="projects-group-desc" data-i18n="indiDesc">Projets réalisés en autonomie pour progresser et expérimenter.</p>
+            <h3 class="projects-group-title" data-i18n="groupDevTitle">Développement logiciel</h3>
+            <p class="projects-group-desc" data-i18n="groupDevDesc">Applications et jeux en Python et C++, avec une architecture pensée pour évoluer.</p>
           </div>
 
-          <div class="projects-row" data-project-row="indi" role="list" aria-label="Projets individuels">
+          <div class="projects-row" data-project-row="dev" role="list" aria-label="Projets Développement logiciel">
 
+            <!-- AlternTrack -->
+            <article class="project-card" role="listitem">
+              <div class="project-media project-media--empty" aria-hidden="true">
+                <span>AlternTrack</span>
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2026</span>
+                  <span class="badge badge--type" data-i18n="badgePerso">Projet perso</span>
+                </div>
+                <h4 class="project-title" data-i18n="pAlternTrackTitle">AlternTrack</h4>
+                <p class="project-meta" data-i18n="pAlternTrackMeta">Python (Flask), PostgreSQL (Supabase), API Gemini, Bootstrap</p>
+                <p class="project-desc" data-i18n="pAlternTrackDesc">Application web de suivi de candidatures d'alternance. Une IA (Gemini, Groq en secours) extrait les informations des offres. Multi-utilisateur, export PDF, pensée mobile d'abord.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://alterntrack.onrender.com" target="_blank" rel="noopener noreferrer"
+                    aria-label="Voir AlternTrack en ligne (ouvre un nouvel onglet)" data-i18n="btnLive">Voir en ligne</a>
+                  <a class="project-btn" href="https://github.com/bilal-allouch/alterntrack" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de AlternTrack sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
+                <div class="project-tags">
+                  <span class="tag">Flask</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag" data-i18n="tagAI">IA</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Game of Life -->
             <article class="project-card" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/indi/snake.jpg"
-                  alt="Snake C++17 SFML architecture propre"
-                  width="400" height="170" />
+                <img src="assets/img/projects/dev/game-of-life.jpg"
+                  alt="Game of Life" width="400" height="170" loading="lazy" />
               </div>
-
               <div class="project-body">
-                <h4 class="project-title" data-i18n="pIndiSnakeTitle">Snake | SFML (C++17) : jeu rétro, architecture propre</h4>
-                <p class="project-meta" data-i18n="pIndiSnakeMeta">C++17 / SFML / Clean Architecture / UML</p>
-                <p class="project-desc" data-i18n="pIndiSnakeDesc">Reproduction moderne du Snake en C++17 avec SFML : boucle de jeu, gestion d'états, collisions, génération de nourriture, score et difficulté progressive. Documenté avec UML et commits structurés.</p>
-
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/snake-sfml"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+                <h4 class="project-title" data-i18n="pGameOfLifeTitle">Game of Life</h4>
+                <p class="project-meta" data-i18n="pGameOfLifeMeta">C++, SFML, MVC, design patterns</p>
+                <p class="project-desc" data-i18n="pGameOfLifeDesc">Jeu de la Vie en C++ orienté objet : architecture MVC, patterns Observer et Strategy, affichage console et graphique, tests unitaires.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/game-of-life-poo-cpp" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Game of Life sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
+                <div class="project-tags">
+                  <span class="tag">C++</span>
+                  <span class="tag">SFML</span>
+                  <span class="tag">MVC</span>
+                </div>
+              </div>
+            </article>
 
+            <!-- Snake -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/dev/snake.jpg"
+                  alt="Snake" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2025</span>
+                  <span class="badge badge--type" data-i18n="badgePerso">Projet perso</span>
+                </div>
+                <h4 class="project-title" data-i18n="pSnakeTitle">Snake</h4>
+                <p class="project-meta" data-i18n="pSnakeMeta">C++17, SFML, UML</p>
+                <p class="project-desc" data-i18n="pSnakeDesc">Snake en C++17 : boucle de jeu, gestion d'états, collisions et difficulté progressive, avec une architecture documentée en UML.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/snake-sfml" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Snake sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
                 <div class="project-tags">
                   <span class="tag">C++17</span>
                   <span class="tag">SFML</span>
-                  <span class="tag">OOP</span>
-                  <span class="tag">Game Loop</span>
-                  <span class="tag">State Machine</span>
                   <span class="tag">UML</span>
-                  <span class="tag">CMake</span>
                 </div>
               </div>
             </article>
 
           </div>
 
-          <div class="projects-arrows" role="group" aria-label="Navigation projets individuels">
-            <button class="arrow-btn" type="button" data-project-prev="indi" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="indi" aria-label="Suivant">›</button>
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Développement logiciel">
+            <button class="arrow-btn" type="button" data-project-prev="dev" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="dev" aria-label="Suivant">›</button>
           </div>
         </div>
 
-        <!-- ===== GROUPE A1 ===== -->
-        <div class="projects-group is-hidden" id="group-a1" data-project-group="a1" role="tabpanel">
+        <!-- ===== WEB ===== -->
+        <div class="projects-group is-hidden" id="group-web" data-project-group="web" role="tabpanel">
           <div class="projects-banner">
-            <h3 class="projects-group-title" data-i18n="a1Title">A1 | Projets académiques (Ingénierie / Sciences)</h3>
-            <p class="projects-group-desc" data-i18n="a1Desc">Projets CESI en équipe : électronique, simulation, signal et bases de données.</p>
+            <h3 class="projects-group-title" data-i18n="groupWebTitle">Web</h3>
+            <p class="projects-group-desc" data-i18n="groupWebDesc">Applications web complètes, de la base de données au déploiement.</p>
           </div>
 
-          <div class="projects-row" data-project-row="a1" role="list" aria-label="Projets A1">
+          <div class="projects-row" data-project-row="web" role="list" aria-label="Projets Web">
 
+            <!-- Plateforme de stages -->
             <article class="project-card" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/a1/strongbox3000.jpg"
-                  alt="Prototype Strongbox 3000 : Coffre-fort sécurisé Arduino"
-                  width="400" height="170" />
+                <img src="assets/img/projects/web/projet-web.jpg"
+                  alt="Plateforme de stages" width="400" height="170" loading="lazy" />
               </div>
               <div class="project-body">
-                <h4 class="project-title" data-i18n="pA1StrongboxTitle">Strongbox 3000 : Prototype de coffre-fort sécurisé</h4>
-                <p class="project-meta" data-i18n="pA1StrongboxMeta">Arduino / Logique / Électronique</p>
-                <p class="project-desc" data-i18n="pA1StrongboxDesc">Conception d'un prototype de coffre-fort sécurisé : modélisation logique (tables de vérité, Karnaugh), réalisation d'un circuit de validation, et développement Arduino pour identifier le modèle de carte et gérer l'authentification.</p>
-                <div class="project-tags">
-                  <span class="tag">Arduino</span>
-                  <span class="tag" data-i18n="tagElectronics">Électronique</span>
-                  <span class="tag" data-i18n="tagLogic">Logique</span>
-                  <span class="tag">POC</span>
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
-              </div>
-            </article>
-
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <img src="assets/img/projects/a1/fast-and-furious.jpg"
-                  alt="Simulation numérique Fast & Furious"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA1FastTitle">Fast &amp; Furious : Simulation numérique d'un circuit</h4>
-                <p class="project-meta" data-i18n="pA1FastMeta">Python / Jupyter / Modélisation</p>
-                <p class="project-desc" data-i18n="pA1FastDesc">Étude physique d'un circuit (pente, looping, saut) et résolution numérique sous Python : calcul des vitesses minimales, tracés, comparaison de modèles et recommandations.</p>
-                <div class="project-tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">Jupyter</span>
-                  <span class="tag" data-i18n="tagSimulation">Simulation</span>
-                  <span class="tag" data-i18n="tagModeling">Modélisation</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <img src="assets/img/projects/a1/escape-no-game.jpg"
-                  alt="Escape No Game : Signal sonore haute fréquence"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA1EscapeTitle">Escape No Game : Communication discrète par signal sonore</h4>
-                <p class="project-meta" data-i18n="pA1EscapeMeta">Traitement du signal / Jupyter / Simulation</p>
-                <p class="project-desc" data-i18n="pA1EscapeDesc">POC de transmission d'un message via hautes fréquences : définition de la chaîne émission/réception, filtrage et analyse fréquentielle, puis modélisation numérique sous Python.</p>
-                <div class="project-tags">
-                  <span class="tag" data-i18n="tagSignal">Signal</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">Jupyter</span>
-                  <span class="tag">POC</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <img src="assets/img/projects/a1/qualite-air.jpg"
-                  alt="Base de données qualité de l'air"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA1AirTitle">Qualité de l'air : Base de données relationnelle</h4>
-                <p class="project-meta" data-i18n="pA1AirMeta">MySQL / Modélisation / SQL</p>
-                <p class="project-desc" data-i18n="pA1AirDesc">Conception et réalisation d'une base relationnelle pour centraliser des données publiques de capteurs : modélisation MCD/MLD/MPD, requêtes SQL avancées et gestion des droits.</p>
-                <div class="project-tags">
-                  <span class="tag">MySQL</span>
-                  <span class="tag">SQL</span>
-                  <span class="tag" data-i18n="tagModeling">Modélisation</span>
-                  <span class="tag">Data</span>
-                </div>
-              </div>
-            </article>
-
-          </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets A1">
-            <button class="arrow-btn" type="button" data-project-prev="a1" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="a1" aria-label="Suivant">›</button>
-          </div>
-        </div>
-
-        <!-- ===== GROUPE A2 ===== -->
-        <div class="projects-group is-hidden" id="group-a2" data-project-group="a2" role="tabpanel">
-          <div class="projects-banner">
-            <h3 class="projects-group-title" data-i18n="a2Title">A2 | Projets académiques (Développement / Embarqué / Réseau)</h3>
-            <p class="projects-group-desc" data-i18n="a2Desc">Projets CESI orientés développement logiciel, systèmes embarqués et réseaux.</p>
-          </div>
-
-          <div class="projects-row" data-project-row="a2" role="list" aria-label="Projets A2">
-
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <img src="assets/img/projects/a2/worldwide-weather-watcher.jpg"
-                  alt="Station météo embarquée Worldwide Weather Watcher"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA2WeatherTitle">Worldwide Weather Watcher : Station météo embarquée</h4>
-                <p class="project-meta" data-i18n="pA2WeatherMeta">Arduino (ATmega328P) / Capteurs / SD / RTC</p>
-                <p class="project-desc" data-i18n="pA2WeatherDesc">Prototype de station météo embarquée : acquisition capteurs (BME280 + luminosité), horodatage RTC, enregistrement CSV sur carte SD, gestion de modes et sauvegarde EEPROM avec contrôle CRC. Travail en équipe.</p>
+                <h4 class="project-title" data-i18n="pWebPlatformTitle">Plateforme de stages</h4>
+                <p class="project-meta" data-i18n="pWebPlatformMeta">PHP, MySQL, JavaScript, Docker</p>
+                <p class="project-desc" data-i18n="pWebPlatformDesc">Site de recherche de stages avec 4 rôles (admin, pilote, étudiant, visiteur), recherche avancée, candidatures et wish-list. Architecture MVC, déploiement Docker.</p>
                 <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/worldwide-weather-watcher"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
+                  <a class="project-btn" href="https://github.com/juDev-ske/ProjetWeb" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Plateforme de stages sur GitHub (ouvre un nouvel onglet)">GitHub</a>
+                </div>
+                <div class="project-tags">
+                  <span class="tag">PHP</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">Docker</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Web">
+            <button class="arrow-btn" type="button" data-project-prev="web" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="web" aria-label="Suivant">›</button>
+          </div>
+        </div>
+
+        <!-- ===== RÉSEAUX & CYBERSÉCURITÉ ===== -->
+        <div class="projects-group is-hidden" id="group-reseau" data-project-group="reseau" role="tabpanel">
+          <div class="projects-banner">
+            <h3 class="projects-group-title" data-i18n="groupReseauTitle">Réseaux &amp; cybersécurité</h3>
+            <p class="projects-group-desc" data-i18n="groupReseauDesc">Conception et sécurisation d'infrastructures réseau et système sur plusieurs sites.</p>
+          </div>
+
+          <div class="projects-row" data-project-row="reseau" role="list" aria-label="Projets Réseaux &amp; cybersécurité">
+
+            <!-- NeoLink Industries -->
+            <article class="project-card" role="listitem">
+              <div class="project-media project-media--empty" aria-hidden="true">
+                <span>NeoLink Industries</span>
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2026-27</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pNeoLinkTitle">NeoLink Industries : SI sécurisé multi-sites</h4>
+                <p class="project-meta" data-i18n="pNeoLinkMeta">Proxmox, Active Directory, OPNsense, PowerShell, Zabbix</p>
+                <p class="project-desc" data-i18n="pNeoLinkDesc">Refonte complète du SI d'une PME industrielle de 75 salariés sur 2 sites. Maquette Proxmox d'une quinzaine de VM : réseau segmenté par VLAN, 3 pare-feu avec matrice de flux, AD redondant avec RODC sur le site distant, PKI, VPN site-à-site, supervision Zabbix et 10 scripts PowerShell qui automatisent le cycle de vie des comptes.</p>
+                <div class="project-tags">
+                  <span class="tag">Proxmox</span>
+                  <span class="tag">Active Directory</span>
+                  <span class="tag">OPNsense</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- FunkyTown -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/reseau/funkytown.jpg"
+                  alt="FunkyTown" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pFunkyTownTitle">FunkyTown : réseau multi-sites</h4>
+                <p class="project-meta" data-i18n="pFunkyTownMeta">Cisco Packet Tracer, VLAN, routage, IPv6</p>
+                <p class="project-desc" data-i18n="pFunkyTownDesc">Conception d'un réseau multi-sites : VLAN, routage inter-VLAN, DHCP/DNS, Wi-Fi, accès SSH sécurisé et liaison IPv6 vers un datacenter.</p>
+                <div class="project-tags">
+                  <span class="tag">Cisco</span>
+                  <span class="tag">VLAN</span>
+                  <span class="tag">IPv6</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Réseaux &amp; cybersécurité">
+            <button class="arrow-btn" type="button" data-project-prev="reseau" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="reseau" aria-label="Suivant">›</button>
+          </div>
+        </div>
+
+        <!-- ===== EMBARQUÉ & IOT ===== -->
+        <div class="projects-group is-hidden" id="group-embarque" data-project-group="embarque" role="tabpanel">
+          <div class="projects-banner">
+            <h3 class="projects-group-title" data-i18n="groupEmbarqueTitle">Embarqué &amp; IoT</h3>
+            <p class="projects-group-desc" data-i18n="groupEmbarqueDesc">Prototypes Arduino qui relient capteurs, électronique et programme.</p>
+          </div>
+
+          <div class="projects-row" data-project-row="embarque" role="list" aria-label="Projets Embarqué &amp; IoT">
+
+            <!-- Worldwide Weather Watcher -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/embarque/worldwide-weather-watcher.jpg"
+                  alt="Worldwide Weather Watcher" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2025-26</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pWeatherTitle">Worldwide Weather Watcher</h4>
+                <p class="project-meta" data-i18n="pWeatherMeta">Arduino, capteurs, carte SD, RTC</p>
+                <p class="project-desc" data-i18n="pWeatherDesc">Station météo embarquée : capteurs, horodatage, enregistrement CSV sur carte SD, plusieurs modes de fonctionnement et sauvegarde EEPROM vérifiée par CRC.</p>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/worldwide-weather-watcher" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Worldwide Weather Watcher sur GitHub (ouvre un nouvel onglet)">GitHub</a>
                 </div>
                 <div class="project-tags">
                   <span class="tag">Arduino</span>
-                  <span class="tag" data-i18n="tagEmbedded">Embarqué</span>
-                  <span class="tag">I2C</span>
-                  <span class="tag">SPI</span>
-                  <span class="tag">SD</span>
                   <span class="tag">RTC</span>
                   <span class="tag">EEPROM</span>
                 </div>
               </div>
             </article>
 
+            <!-- Strongbox 3000 -->
             <article class="project-card" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/a2/game-of-life.jpg"
-                  alt="Game of Life C++ SFML"
-                  width="400" height="170" />
+                <img src="assets/img/projects/embarque/strongbox3000.jpg"
+                  alt="Strongbox 3000" width="400" height="170" loading="lazy" />
               </div>
               <div class="project-body">
-                <h4 class="project-title" data-i18n="pA2GOLTitle">Game of Life : Application C++ (POO) avec SFML</h4>
-                <p class="project-meta" data-i18n="pA2GOLMeta">C++ / SFML / MVC / Design Patterns</p>
-                <p class="project-desc" data-i18n="pA2GOLDesc">Implémentation du Jeu de la Vie avec une architecture orientée objet et extensible : MVC, patterns Observer &amp; Strategy, double rendu (console + SFML) et tests unitaires intégrés.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/game-of-life-poo-cpp"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
+                <div class="project-badges">
+                  <span class="badge">2024-25</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+                <h4 class="project-title" data-i18n="pStrongboxTitle">Strongbox 3000</h4>
+                <p class="project-meta" data-i18n="pStrongboxMeta">Arduino, logique combinatoire, électronique</p>
+                <p class="project-desc" data-i18n="pStrongboxDesc">Prototype de coffre-fort sécurisé : logique combinatoire (Karnaugh), circuit de validation et programme Arduino d'authentification.</p>
                 <div class="project-tags">
-                  <span class="tag">C++</span>
-                  <span class="tag">SFML</span>
-                  <span class="tag">OOP</span>
-                  <span class="tag">MVC</span>
-                  <span class="tag">Observer</span>
-                  <span class="tag">Strategy</span>
-                  <span class="tag" data-i18n="tagTesting">Tests</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <img src="assets/img/projects/a2/funkytown.jpg"
-                  alt="FunkyTown réseau multi-sites Cisco"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA2FunkyTitle">FunkyTown : Conception &amp; déploiement d'un réseau multi-sites</h4>
-                <p class="project-meta" data-i18n="pA2FunkyMeta">Cisco Packet Tracer / VLAN / Routage / IPv6</p>
-                <p class="project-desc" data-i18n="pA2FunkyDesc">Maquette réseau complète : segmentation VLAN (VTP, VLSM), routage inter-VLAN, DHCP/DNS, Wi-Fi, sécurisation SSH/telnet, EtherChannel et interconnexion IPv6 via tunnel vers un datacenter cloud.</p>
-                <div class="project-tags">
-                  <span class="tag" data-i18n="tagNetworking">Réseaux</span>
-                  <span class="tag">Cisco</span>
-                  <span class="tag">Packet Tracer</span>
-                  <span class="tag">VLAN</span>
-                  <span class="tag">DHCP</span>
-                  <span class="tag">DNS</span>
-                  <span class="tag">IPv6</span>
-                  <span class="tag" data-i18n="tagRouting">Routage</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projet Web -->
-            <article class="project-card" role="listitem">
-              <div class="project-media">
-                <!-- Image à placer : assets/img/projects/a2/projet-web.jpg -->
-                <img src="assets/img/projects/a2/projet-web.jpg"
-                  alt="Projet Web : Plateforme de recherche de stages"
-                  width="400" height="170" />
-              </div>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="pA2WebTitle">Projet Web : Plateforme de recherche de stages</h4>
-                <p class="project-meta" data-i18n="pA2WebMeta">PHP / MySQL / HTML / CSS / JavaScript / Docker</p>
-                <p class="project-desc" data-i18n="pA2WebDesc">Application web centralisant les offres de stage avec gestion des rôles (Administrateur, Pilote, Étudiant, Anonyme), moteur de recherche avancé, système de candidatures et wish-list. Architecture MVC, responsive design, sécurité et Docker.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/juDev-ske/ProjetWeb"
-                    target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">GitHub</a>
-                </div>
-                <div class="project-tags">
-                  <span class="tag">PHP</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">MVC</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Responsive</span>
-                  <span class="tag">REST</span>
+                  <span class="tag">Arduino</span>
+                  <span class="tag">Karnaugh</span>
+                  <span class="tag" data-i18n="tagElectronics">Électronique</span>
                 </div>
               </div>
             </article>
 
           </div>
 
-          <div class="projects-arrows" role="group" aria-label="Navigation projets A2">
-            <button class="arrow-btn" type="button" data-project-prev="a2" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="a2" aria-label="Suivant">›</button>
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Embarqué &amp; IoT">
+            <button class="arrow-btn" type="button" data-project-prev="embarque" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="embarque" aria-label="Suivant">›</button>
+          </div>
+        </div>
+
+        <!-- ===== DATA & SIMULATION ===== -->
+        <div class="projects-group is-hidden" id="group-data" data-project-group="data" role="tabpanel">
+          <div class="projects-banner">
+            <h3 class="projects-group-title" data-i18n="groupDataTitle">Data &amp; simulation</h3>
+            <p class="projects-group-desc" data-i18n="groupDataDesc">Bases de données, simulations physiques et traitement du signal.</p>
+          </div>
+
+          <div class="projects-row" data-project-row="data" role="list" aria-label="Projets Data &amp; simulation">
+
+            <!-- Qualité de l'air -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/data/qualite-air.jpg"
+                  alt="Qualité de l&#x27;air" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2024-25</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pAirTitle">Qualité de l'air</h4>
+                <p class="project-meta" data-i18n="pAirMeta">MySQL, modélisation, SQL</p>
+                <p class="project-desc" data-i18n="pAirDesc">Base de données qui centralise des mesures publiques de capteurs : modélisation MCD/MLD, requêtes avancées et gestion des droits.</p>
+                <div class="project-tags">
+                  <span class="tag">MySQL</span>
+                  <span class="tag">SQL</span>
+                  <span class="tag" data-i18n="tagModeling">Modélisation</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Fast & Furious -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/data/fast-and-furious.jpg"
+                  alt="Fast &amp; Furious" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2024-25</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pFastTitle">Fast &amp; Furious</h4>
+                <p class="project-meta" data-i18n="pFastMeta">Python, Jupyter, modélisation physique</p>
+                <p class="project-desc" data-i18n="pFastDesc">Simulation d'un circuit (pente, looping, saut) : calcul des vitesses minimales et comparaison de modèles physiques.</p>
+                <div class="project-tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Jupyter</span>
+                  <span class="tag" data-i18n="tagSimulation">Simulation</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Escape No Game -->
+            <article class="project-card" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/data/escape-no-game.jpg"
+                  alt="Escape No Game" width="400" height="170" loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-badges">
+                  <span class="badge">2024-25</span>
+                  <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
+                </div>
+                <h4 class="project-title" data-i18n="pEscapeTitle">Escape No Game</h4>
+                <p class="project-meta" data-i18n="pEscapeMeta">Python, traitement du signal</p>
+                <p class="project-desc" data-i18n="pEscapeDesc">Preuve de concept de transmission d'un message par son haute fréquence : chaîne émission/réception, filtrage et analyse fréquentielle.</p>
+                <div class="project-tags">
+                  <span class="tag">Python</span>
+                  <span class="tag" data-i18n="tagSignal">Signal</span>
+                  <span class="tag">Jupyter</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="projects-arrows" role="group" aria-label="Navigation projets Data &amp; simulation">
+            <button class="arrow-btn" type="button" data-project-prev="data" aria-label="Précédent">‹</button>
+            <button class="arrow-btn" type="button" data-project-next="data" aria-label="Suivant">›</button>
           </div>
         </div>
 

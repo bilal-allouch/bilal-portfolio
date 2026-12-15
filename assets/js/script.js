@@ -211,12 +211,14 @@ if ("IntersectionObserver" in window && sections.length) {
     });
   };
 
-  /* Affiche DIST par défaut */
-  setActiveTab("dist");
+  /* Affiche Hackathon par défaut */
+  setActiveTab("hackathon");
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       setActiveTab(tab.dataset.projectTab);
+      /* Sur mobile, garde l'onglet choisi visible dans la barre défilante */
+      tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     });
   });
 })();
@@ -266,4 +268,28 @@ const bindHorizontalRow = (key) => {
 };
 
 /* Initialise le scroll pour tous les groupes */
-["dist", "indi", "a1", "a2"].forEach(bindHorizontalRow);
+document.querySelectorAll("[data-project-row]").forEach((row) => {
+  bindHorizontalRow(row.dataset.projectRow);
+});
+
+/* ================================================================
+   8. IMAGES PROJETS MANQUANTES
+   Remplace une image introuvable par un fond neutre avec le nom du projet.
+================================================================ */
+const showImageFallback = (img) => {
+  const media = img.closest(".project-media");
+  if (!media) return;
+  const label = document.createElement("span");
+  label.textContent = img.alt;
+  media.classList.add("project-media--empty");
+  media.setAttribute("aria-hidden", "true");
+  media.replaceChildren(label);
+};
+
+document.querySelectorAll(".project-media img").forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) {
+    showImageFallback(img);
+  } else {
+    img.addEventListener("error", () => showImageFallback(img), { once: true });
+  }
+});

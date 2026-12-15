@@ -14,7 +14,13 @@ Recherche une **alternance de 3 ans à partir de septembre 2026** en développem
 - **À propos** : Profil technique et parcours
 - **Expérience** : Stage CESI LINEACT / Projet VLF4EU
 - **Compétences** : Stack technique complète
-- **Projets** : Projets distinctifs, personnels, académiques A1 et A2
+- **Projets** : Projets classés par domaine, en 6 onglets :
+  - Hackathon (Hack4Good / ADEME) : EcoPrompt, NeuroChat
+  - Développement logiciel : AlternTrack, Game of Life, Snake
+  - Web : Plateforme de stages
+  - Réseaux & cybersécurité : NeoLink Industries, FunkyTown
+  - Embarqué & IoT : Worldwide Weather Watcher, Strongbox 3000
+  - Data & simulation : Qualité de l'air, Fast & Furious, Escape No Game
 - **Contact** : Coordonnées et réseaux
 
 ## Fonctionnalités
@@ -24,7 +30,8 @@ Recherche une **alternance de 3 ans à partir de septembre 2026** en développem
 - Navigation fluide avec highlight de section active
 - Design responsive (mobile, tablette, desktop)
 - Scroll horizontal des projets avec boutons et molette souris
-- Onglets de filtrage des projets (DIST / INDI / A1 / A2)
+- Onglets de projets par domaine (Hackathon ouvert par défaut)
+- Fond neutre avec le nom du projet quand une image manque
 
 ## Technologies utilisées
 
@@ -49,21 +56,23 @@ Recherche une **alternance de 3 ans à partir de septembre 2026** en développem
     │   ├── bilal-avatar2.webp
     │   ├── contact-avatar.webp
     │   └── projects
-    │       ├── dist
+    │       ├── hackathon
     │       │   ├── ecoprompt.jpg
     │       │   └── neurochat.jpg
-    │       ├── indi
+    │       ├── dev
+    │       │   ├── game-of-life.jpg
     │       │   └── snake.jpg
-    │       ├── a1
-    │       │   ├── strongbox3000.jpg
-    │       │   ├── fast-and-furious.jpg
-    │       │   ├── escape-no-game.jpg
-    │       │   └── qualite-air.jpg
-    │       └── a2
-    │           ├── worldwide-weather-watcher.jpg
-    │           ├── game-of-life.jpg
-    │           ├── funkytown.jpg
-    │           └── projet-web.jpg
+    │       ├── web
+    │       │   └── projet-web.jpg
+    │       ├── reseau
+    │       │   └── funkytown.jpg
+    │       ├── embarque
+    │       │   ├── worldwide-weather-watcher.jpg
+    │       │   └── strongbox3000.jpg
+    │       └── data
+    │           ├── qualite-air.jpg
+    │           ├── fast-and-furious.jpg
+    │           └── escape-no-game.jpg
     └── docs
         └── Bilal-Allouch-CV.pdf
 ```

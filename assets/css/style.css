@@ -751,6 +751,19 @@ html[data-theme="light"] .projects-tabs { background: rgba(255, 255, 255, 0.65);
 .projects-group-title { font-size: 18px; font-weight: 950; margin-bottom: 6px; }
 .projects-group-desc { color: var(--muted); line-height: 1.7; }
 
+/* Bandeau mis en avant (Hackathon) */
+.projects-banner--featured {
+  border-color: rgba(255, 138, 0, 0.45);
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+}
+.projects-banner--featured .projects-group-title { color: var(--accent); }
+.projects-banner--featured .projects-group-desc {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
 .projects-row {
   display: grid;
   grid-auto-flow: column;
@@ -799,6 +812,43 @@ html[data-theme="light"] .projects-tabs { background: rgba(255, 255, 255, 0.65);
   display: block;
 }
 
+/* Projet sans image : fond neutre avec le nom du projet */
+.project-media--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--panel-2), var(--panel));
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: 0.02em;
+}
+
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.badge--type {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
 .project-body {
   padding: 16px;
   display: flex;
@@ -818,6 +868,8 @@ html[data-theme="light"] .projects-tabs { background: rgba(255, 255, 255, 0.65);
   margin-top: auto;
   padding-top: 16px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: flex-end;
 }
 
@@ -846,6 +898,8 @@ html[data-theme="light"] .projects-tabs { background: rgba(255, 255, 255, 0.65);
   flex-wrap: wrap;
   gap: 10px;
 }
+/* Carte sans bouton : les tags restent en bas de carte */
+.project-desc + .project-tags { margin-top: auto; padding-top: 14px; }
 
 .project-tags .tag {
   padding: 8px 12px;
@@ -1062,7 +1116,7 @@ html[data-theme="light"] .project-tags .tag {
 
   .projects { padding: 100px 0; }
   .projects-title-row { align-items: flex-end; }
-  .projects-tabs { width: auto; overflow-x: visible; flex-wrap: nowrap; }
+  .projects-tabs { width: auto; max-width: 100%; }
   .projects-group-title { font-size: 20px; }
 
   .projects-arrows {
