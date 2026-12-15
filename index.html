@@ -15,23 +15,53 @@
 
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-
   <link rel="preload" as="image" href="assets/img/bilal-avatar.webp" type="image/webp" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    media="print" onload="this.media='all'" />
-
-  <noscript>
-    <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  </noscript>
+  <!-- Thème enregistré appliqué avant l'affichage + activation des animations (JS uniquement) -->
+  <script>
+    (function () {
+      var html = document.documentElement;
+      try { html.setAttribute("data-theme", localStorage.getItem("theme") || "dark"); } catch (e) {}
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        html.classList.add("js-anim");
+        /* Sécurité : si script.js ne se charge pas, le contenu redevient visible */
+        setTimeout(function () { if (!window.__revealReady) html.classList.remove("js-anim"); }, 3000);
+      }
+    })();
+  </script>
 </head>
 
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V16.5M12 16.5v-6M12 13.2a2.7 2.7 0 0 1 5.4 0v3.3"/><circle cx="8" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.2 9.3v5.4l4.6-2.7z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.6l1.8 4.6-2.3 1.4a11 11 0 0 0 5.9 5.9l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2C10.1 21 3 13.9 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7.5 9.5 3 2.5-3 2.5M13 15h4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.2 2.6 2.6 5-5.6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  </svg>
 
   <!-- Skip link -->
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
@@ -43,27 +73,27 @@
         Portfolio<span class="dot" aria-hidden="true">.</span>
       </a>
 
-      <button class="burger" id="burger" aria-label="Ouvrir le menu de navigation"
-        aria-expanded="false" aria-controls="mobile-menu" type="button">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-
       <nav class="links" id="desktop-nav" aria-label="Navigation principale">
-        <a class="link is-active" href="#home"       data-i18n="home">Accueil</a>
-        <a class="link"           href="#about"      data-i18n="about">À propos</a>
-        <a class="link"           href="#experience" data-i18n="experience">Expérience</a>
-        <a class="link"           href="#skills"     data-i18n="skills">Compétences</a>
-        <a class="link"           href="#projects"   data-i18n="projects">Projets</a>
-        <a class="link"           href="#alternance" data-i18n="alternance">Alternance</a>
-        <a class="link"           href="#contact"    data-i18n="contact">Contact</a>
+          <a class="link is-active" href="#home" data-i18n="home">Accueil</a>
+          <a class="link" href="#about" data-i18n="about">À propos</a>
+          <a class="link" href="#experience" data-i18n="experience">Expérience</a>
+          <a class="link" href="#skills" data-i18n="skills">Compétences</a>
+          <a class="link" href="#projects" data-i18n="projects">Projets</a>
+          <a class="link" href="#alternance" data-i18n="alternance">Alternance</a>
+          <a class="link" href="#contact" data-i18n="contact">Contact</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
 
       <div class="actions" role="group" aria-label="Paramètres et contact">
-        <button class="icon-btn" id="theme-btn" aria-label="Basculer thème clair/sombre" type="button">☀️</button>
-        <button class="pill-btn" id="lang-btn"  aria-label="Changer la langue"            type="button">EN</button>
-        <a class="pill-cta" href="#contact" data-i18n="hire">Me contacter</a>
+        <button class="icon-btn" id="theme-btn" aria-label="Basculer thème clair/sombre" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></button>
+        <button class="icon-btn lang-btn" id="lang-btn" aria-label="Changer la langue" type="button">EN</button>
+        <a class="pill-cta" data-i18n="hire" href="#contact">Me contacter</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu de navigation"
+          aria-expanded="false" aria-controls="mobile-menu" type="button">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -71,28 +101,27 @@
   <!-- ======== MENU MOBILE ======== -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true"
     role="dialog" aria-label="Menu de navigation mobile">
-    <div class="mobile-card">
-      <div class="mobile-top">
-        <span class="mobile-brand">Portfolio<span class="dot" aria-hidden="true">.</span></span>
-
-        <div class="mobile-actions">
-          <button class="icon-btn" id="theme-btn-m" aria-label="Basculer le thème" type="button">☀️</button>
-          <button class="pill-btn" id="lang-btn-m"  aria-label="Changer la langue" type="button">EN</button>
-          <button class="close-btn" id="close-menu" aria-label="Fermer le menu"    type="button">✕</button>
-        </div>
+    <div class="mobile-top container">
+      <span class="brand">Portfolio<span class="dot" aria-hidden="true">.</span></span>
+      <div class="mobile-actions">
+        <button class="icon-btn" id="theme-btn-m" aria-label="Basculer le thème" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></button>
+        <button class="icon-btn lang-btn" id="lang-btn-m" aria-label="Changer la langue" type="button">EN</button>
+        <button class="icon-btn" id="close-menu" aria-label="Fermer le menu" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
       </div>
+    </div>
 
-      <nav class="mobile-links" aria-label="Navigation mobile">
-        <a class="m-link" href="#home"       data-i18n="home">Accueil</a>
-        <a class="m-link" href="#about"      data-i18n="about">À propos</a>
+    <nav class="mobile-links container" aria-label="Navigation mobile">
+        <a class="m-link" href="#home" data-i18n="home">Accueil</a>
+        <a class="m-link" href="#about" data-i18n="about">À propos</a>
         <a class="m-link" href="#experience" data-i18n="experience">Expérience</a>
-        <a class="m-link" href="#skills"     data-i18n="skills">Compétences</a>
-        <a class="m-link" href="#projects"   data-i18n="projects">Projets</a>
+        <a class="m-link" href="#skills" data-i18n="skills">Compétences</a>
+        <a class="m-link" href="#projects" data-i18n="projects">Projets</a>
         <a class="m-link" href="#alternance" data-i18n="alternance">Alternance</a>
-        <a class="m-link" href="#contact"    data-i18n="contact">Contact</a>
-      </nav>
+        <a class="m-link" href="#contact" data-i18n="contact">Contact</a>
+    </nav>
 
-      <a class="mobile-cta" href="#contact" data-i18n="hire">Me contacter</a>
+    <div class="container">
+      <a class="btn primary mobile-cta" data-i18n="hire" href="#contact">Me contacter</a>
     </div>
   </div>
 
@@ -104,51 +133,46 @@
       <div class="container hero-grid">
 
         <div class="hero-left">
-          <div class="socials" role="list" aria-label="Réseaux sociaux">
-            <a class="social" href="https://github.com/bilal-allouch" target="_blank"
-              rel="noopener noreferrer" role="listitem"
-              aria-label="Profil GitHub (ouvre un nouvel onglet)">GitHub</a>
-
-            <a class="social" href="https://www.linkedin.com/in/bilal-allouch" target="_blank"
-              rel="noopener noreferrer" role="listitem"
-              aria-label="Profil LinkedIn (ouvre un nouvel onglet)">LinkedIn</a>
-
-            <a class="social" href="https://vimeo.com/user249616007" target="_blank"
-              rel="noopener noreferrer" role="listitem"
-              aria-label="Profil Vimeo (ouvre un nouvel onglet)">Vimeo</a>
-          </div>
-
-          <h1 class="hero-title" id="hero-title">
-            <span data-i18n="hi">Bonjour, je suis</span>
-            <span class="accent"> Bilal Allouch</span>
-          </h1>
-
-          <p class="hero-desc">
-            <strong class="highlight" data-i18n="heroRole">Étudiant ingénieur en informatique | CESI Rouen</strong><br />
-            <span data-i18n="heroPitch">Je cherche une alternance de 3 ans en informatique. Disponible dès maintenant, prêt à signer.</span>
+          <p class="status-badge reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Disponible dès maintenant</span>
           </p>
 
-          <div class="hero-buttons">
+          <h1 class="hero-title reveal" id="hero-title">
+            <span class="hero-hi" data-i18n="hi">Bonjour, je suis</span>
+            <span class="hero-name">Bilal Allouch</span>
+          </h1>
+
+          <p class="hero-desc reveal">
+            <strong class="hero-role" data-i18n="heroRole">Étudiant ingénieur en informatique | CESI Rouen</strong>
+            <span class="hero-pitch" data-i18n="heroPitch">Je cherche une alternance de 3 ans en informatique. Disponible dès maintenant, prêt à signer.</span>
+          </p>
+
+          <div class="hero-buttons reveal">
             <a class="btn primary" href="assets/docs/Bilal-Allouch-CV.pdf"
               download="Bilal-Allouch-CV.pdf" aria-label="Télécharger le CV (PDF)">
-              <span data-i18n="download">Télécharger CV</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg><span data-i18n="download">Télécharger CV</span>
             </a>
 
             <a class="btn ghost" href="#contact" aria-label="Aller à la section contact">
-              <span data-i18n="contactme">Me contacter</span>
+              <span data-i18n="contactme">Me contacter</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
             </a>
+          </div>
+
+          <div class="socials reveal" aria-label="Réseaux sociaux">
+            <a class="social" href="https://github.com/bilal-allouch" target="_blank" rel="noopener noreferrer"
+              aria-label="Profil GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span class="sr-only">GitHub</span></a>
+            <a class="social" href="https://www.linkedin.com/in/bilal-allouch" target="_blank" rel="noopener noreferrer"
+              aria-label="Profil LinkedIn (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><span class="sr-only">LinkedIn</span></a>
+            <a class="social" href="https://vimeo.com/user249616007" target="_blank" rel="noopener noreferrer"
+              aria-label="Profil Vimeo (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-video"></use></svg><span class="sr-only">Vimeo</span></a>
           </div>
         </div>
 
-        <div class="hero-right" aria-hidden="true">
+        <div class="hero-right reveal" aria-hidden="true">
           <div class="avatar-wrap">
-            <img
-              src="assets/img/bilal-avatar.webp"
-              alt="Photo de profil de Bilal Allouch"
-              width="380"
-              height="380"
-              loading="eager"
-              fetchpriority="high" />
+            <img src="assets/img/bilal-avatar.webp" alt="Photo de profil de Bilal Allouch"
+              width="380" height="380" loading="eager" fetchpriority="high" />
           </div>
         </div>
 
@@ -159,39 +183,35 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
 
-        <div class="about-left">
+        <div class="about-left reveal">
           <div class="about-image" aria-hidden="true">
-            <img
-              src="assets/img/bilal-avatar2.webp"
-              alt="Illustration de Bilal Allouch"
-              width="320"
-              height="320" />
+            <img src="assets/img/bilal-avatar2.webp" alt="Illustration de Bilal Allouch"
+              width="320" height="320" loading="lazy" />
           </div>
         </div>
 
         <div class="about-right">
-          <h2 class="section-title" id="about-title">
-            <span data-i18n="aboutTitle">À propos de moi</span>
-          </h2>
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">01</p>
+          <h2 class="section-title" id="about-title"><span data-i18n="aboutTitle">À propos de moi</span></h2>
+        </header>
 
-          <p class="about-text" data-i18n="aboutDescription">
-            Arrivé du Liban à Rouen en 2024 pour mes études, j'ai appris à m'adapter vite : nouveau pays, nouvelle façon de travailler, nouvelle langue au quotidien. Je retrouve ce réflexe dans mes projets, du C++ au réseau d'entreprise, d'un hackathon de 24 h à un laboratoire de recherche. Ce qui me motive : comprendre un vrai problème et livrer une solution qui fonctionne.
-          </p>
+          <p class="about-text reveal" data-i18n="aboutDescription">Arrivé du Liban à Rouen en 2024 pour mes études, j'ai appris à m'adapter vite : nouveau pays, nouvelle façon de travailler, nouvelle langue au quotidien. Je retrouve ce réflexe dans chaque projet : je m'adapte vite à un nouveau sujet, une nouvelle équipe ou un nouvel outil. Ce qui me motive : comprendre un vrai problème et livrer une solution qui fonctionne.</p>
 
           <div class="about-stats" role="list">
-            <div class="stat" role="listitem">
-              <h3>13</h3>
-              <p data-i18n="projectsDone">projets réalisés</p>
+            <div class="stat reveal" role="listitem">
+              <p class="stat-value">13</p>
+              <p class="stat-label" data-i18n="projectsDone">projets réalisés</p>
             </div>
 
-            <div class="stat" role="listitem">
-              <h3 data-i18n="statLabValue">3 mois</h3>
-              <p data-i18n="statLab">en laboratoire de recherche</p>
+            <div class="stat reveal" role="listitem">
+              <p class="stat-value" data-i18n="statLabValue">3 mois</p>
+              <p class="stat-label" data-i18n="statLab">en laboratoire de recherche</p>
             </div>
 
-            <div class="stat" role="listitem">
-              <h3>24 h</h3>
-              <p data-i18n="statHackathon">de hackathon</p>
+            <div class="stat reveal" role="listitem">
+              <p class="stat-value">24 h</p>
+              <p class="stat-label" data-i18n="statHackathon">de hackathon</p>
             </div>
           </div>
         </div>
@@ -202,68 +222,59 @@
     <!-- ======== EXPERIENCE ======== -->
     <section class="experience" id="experience" aria-labelledby="experience-title">
       <div class="container">
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">02</p>
+          <h2 class="section-title" id="experience-title"><span data-i18n="experienceTitle">Expérience</span></h2>
+          <p class="section-subtitle" data-i18n="experienceSubtitle">Mon parcours professionnel.</p>
+        </header>
 
-        <h2 class="section-title center" id="experience-title">
-          <span data-i18n="experienceTitle">Expérience</span>
-        </h2>
-
-        <p class="experience-subtitle" data-i18n="experienceSubtitle">
-          Mon parcours professionnel.
-        </p>
-
-        <div class="experience-timeline">
-          <div class="experience-card">
-
-            <div class="experience-header">
-              <div class="experience-icon" aria-hidden="true">💻</div>
-              <div class="experience-meta">
-                <h3 class="experience-role" data-i18n="expRole">
-                  Stagiaire XR &amp; Digital Twin
-                </h3>
-                <p class="experience-company" data-i18n="expCompany">
-                  CESI LINEACT, laboratoire de recherche
-                </p>
-                <span class="experience-period" data-i18n="expPeriod">
-                  Avril à juillet 2026
-                </span>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="experience-card">
+              <div class="experience-header">
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg></span>
+                <div class="experience-meta">
+                  <h3 class="experience-role" data-i18n="expRole">Stagiaire XR &amp; Digital Twin</h3>
+                  <p class="experience-company" data-i18n="expCompany">CESI LINEACT, laboratoire de recherche</p>
+                </div>
+                <p class="experience-period" data-i18n="expPeriod">Avril à juillet 2026</p>
               </div>
-            </div>
 
-            <ul class="experience-missions" aria-label="Réalisations">
-              <li data-i18n="expMission1">Migration du jumeau numérique d'un bras robotique (Unity) de l'API DTAPI V1 vers la V2.</li>
-              <li data-i18n="expMission2">Correction de bugs dans le pilotage du robot et la communication avec la pince.</li>
-              <li data-i18n="expMission3">Travail dans le cadre du projet européen VLF4EU, avec OPC UA et GitLab.</li>
-            </ul>
+              <ul class="experience-missions" aria-label="Réalisations">
+                <li data-i18n="expMission1">Migration du jumeau numérique d'un bras robotique (Unity) de l'API DTAPI V1 vers la V2.</li>
+                <li data-i18n="expMission2">Correction de bugs dans le pilotage du robot et la communication avec la pince.</li>
+                <li data-i18n="expMission3">Travail dans le cadre du projet européen VLF4EU, avec OPC UA et GitLab.</li>
+              </ul>
 
-            <div class="experience-tags">
-              <span class="tag">C#</span>
-              <span class="tag">Unity</span>
-              <span class="tag">OPC UA</span>
-              <span class="tag">GitLab</span>
-            </div>
-
-          </div>
-        </div>
-
+              <div class="experience-tags">
+                <span class="tag">C#</span>
+                <span class="tag">Unity</span>
+                <span class="tag">OPC UA</span>
+                <span class="tag">GitLab</span>
+              </div>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ======== SKILLS ======== -->
     <section class="skills" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section-title center" id="skills-title">
-          <span data-i18n="skillsTitle">Mes compétences</span>
-        </h2>
-
-        <p class="skills-subtitle" data-i18n="skillsSubtitle">
-          Technologies et outils que j'utilise dans mes projets.
-        </p>
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">03</p>
+          <h2 class="section-title" id="skills-title"><span data-i18n="skillsTitle">Mes compétences</span></h2>
+          <p class="section-subtitle" data-i18n="skillsSubtitle">Technologies et outils que j'utilise dans mes projets.</p>
+        </header>
 
         <div class="skills-grid">
 
-          <!-- 1. Langages -->
-          <div class="skill-card">
-            <h3 data-i18n="programming">Langages</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg></span>
+              <h3 data-i18n="programming">Langages</h3>
+            </div>
             <div class="chips">
               <span class="chip">C/C++</span>
               <span class="chip">C#</span>
@@ -272,11 +283,13 @@
               <span class="chip">JavaScript</span>
               <span class="chip">PHP</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 2. Développement logiciel -->
-          <div class="skill-card">
-            <h3 data-i18n="softdev">Développement logiciel</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+              <h3 data-i18n="softdev">Développement logiciel</h3>
+            </div>
             <div class="chips">
               <span class="chip" data-i18n="tagOOP">POO</span>
               <span class="chip" data-i18n="tagMVC">Architecture MVC</span>
@@ -284,21 +297,25 @@
               <span class="chip" data-i18n="tagDistributed">Systèmes distribués</span>
               <span class="chip" data-i18n="tagRefactoring">Refactoring</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 3. Développement Web -->
-          <div class="skill-card">
-            <h3 data-i18n="webdev">Développement Web</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></span>
+              <h3 data-i18n="webdev">Développement Web</h3>
+            </div>
             <div class="chips">
               <span class="chip">HTML5</span>
               <span class="chip">CSS3</span>
               <span class="chip" data-i18n="tagResponsive">Responsive Design</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 4. Bases de données -->
-          <div class="skill-card">
-            <h3 data-i18n="databases">Bases de données</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-database"></use></svg></span>
+              <h3 data-i18n="databases">Bases de données</h3>
+            </div>
             <div class="chips">
               <span class="chip">PostgreSQL</span>
               <span class="chip">MySQL</span>
@@ -306,11 +323,13 @@
               <span class="chip">MS SQL Server</span>
               <span class="chip">MongoDB</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 5. Systèmes & Réseaux -->
-          <div class="skill-card">
-            <h3 data-i18n="networks">Systèmes &amp; Réseaux</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-network"></use></svg></span>
+              <h3 data-i18n="networks">Systèmes &amp; Réseaux</h3>
+            </div>
             <div class="chips">
               <span class="chip">Linux (Ubuntu)</span>
               <span class="chip">Bash</span>
@@ -320,22 +339,26 @@
               <span class="chip">DNS</span>
               <span class="chip">IPv6</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 6. Simulation & Temps réel -->
-          <div class="skill-card">
-            <h3 data-i18n="simulation">Simulation &amp; Temps réel</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cube"></use></svg></span>
+              <h3 data-i18n="simulation">Simulation &amp; Temps réel</h3>
+            </div>
             <div class="chips">
               <span class="chip">Unity (XR)</span>
               <span class="chip">Digital Twin</span>
               <span class="chip">OPC UA</span>
               <span class="chip">asyncua</span>
             </div>
-          </div>
+          </article>
 
-          <!-- 7. Outils -->
-          <div class="skill-card">
-            <h3 data-i18n="tools">Outils</h3>
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg></span>
+              <h3 data-i18n="tools">Outils</h3>
+            </div>
             <div class="chips">
               <span class="chip">Git</span>
               <span class="chip">GitHub</span>
@@ -344,7 +367,7 @@
               <span class="chip">Visual Studio</span>
               <span class="chip">VS Code</span>
             </div>
-          </div>
+          </article>
 
         </div>
       </div>
@@ -353,277 +376,262 @@
     <!-- ======== PROJECTS ======== -->
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">04</p>
+          <h2 class="section-title" id="projects-title"><span data-i18n="projectsTitle">Projets</span></h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">Projets académiques, personnels et de hackathon, classés par domaine.</p>
+        </header>
 
-        <div class="projects-head">
-          <p class="kicker" data-i18n="projectsKicker" aria-hidden="true">PROJECTS / PROJETS</p>
-
-          <div class="projects-title-row">
-            <h2 class="section-title" id="projects-title">
-              <span data-i18n="projectsTitle">Projets</span>
-            </h2>
-
-            <div class="projects-tabs" role="tablist" aria-label="Filtrer les projets par domaine">
-              <button class="tab is-active" type="button" role="tab"
-                data-project-tab="hackathon" aria-selected="true" aria-controls="group-hackathon"
-                data-i18n="tabHackathon">Hackathon</button>
-
-              <button class="tab" type="button" role="tab"
-                data-project-tab="dev" aria-selected="false" aria-controls="group-dev"
-                data-i18n="tabDev">Développement logiciel</button>
-
-              <button class="tab" type="button" role="tab"
-                data-project-tab="web" aria-selected="false" aria-controls="group-web"
-                data-i18n="tabWeb">Web</button>
-
-              <button class="tab" type="button" role="tab"
-                data-project-tab="reseau" aria-selected="false" aria-controls="group-reseau"
-                data-i18n="tabNetwork">Réseaux &amp; cybersécurité</button>
-
-              <button class="tab" type="button" role="tab"
-                data-project-tab="embarque" aria-selected="false" aria-controls="group-embarque"
-                data-i18n="tabEmbedded">Embarqué &amp; IoT</button>
-
-              <button class="tab" type="button" role="tab"
-                data-project-tab="data" aria-selected="false" aria-controls="group-data"
-                data-i18n="tabData">Data &amp; simulation</button>
-            </div>
+        <div class="projects-tabs-wrap reveal">
+          <div class="projects-tabs" role="tablist" aria-label="Filtrer les projets par domaine">
+            <button class="tab is-active" type="button" role="tab" id="tab-hackathon"
+              data-project-tab="hackathon" aria-selected="true" aria-controls="group-hackathon">
+              <span data-i18n="tabHackathon">Hackathon</span><span class="tab-count">2</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-dev"
+              data-project-tab="dev" aria-selected="false" aria-controls="group-dev">
+              <span data-i18n="tabDev">Logiciel</span><span class="tab-count">3</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-web"
+              data-project-tab="web" aria-selected="false" aria-controls="group-web">
+              <span data-i18n="tabWeb">Web</span><span class="tab-count">1</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-reseau"
+              data-project-tab="reseau" aria-selected="false" aria-controls="group-reseau">
+              <span data-i18n="tabNetwork">Réseaux &amp; cyber</span><span class="tab-count">2</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-embarque"
+              data-project-tab="embarque" aria-selected="false" aria-controls="group-embarque">
+              <span data-i18n="tabEmbedded">Embarqué &amp; IoT</span><span class="tab-count">2</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-data"
+              data-project-tab="data" aria-selected="false" aria-controls="group-data">
+              <span data-i18n="tabData">Data</span><span class="tab-count">3</span>
+            </button>
+            <span class="tabs-indicator" aria-hidden="true"></span>
           </div>
-
-          <p class="projects-subtitle" data-i18n="projectsSubtitle">
-            Projets académiques, personnels et de hackathon, classés par domaine.
-          </p>
         </div>
 
         <!-- ===== HACKATHON ===== -->
-        <div class="projects-group" id="group-hackathon" data-project-group="hackathon" role="tabpanel">
+        <div class="projects-group" id="group-hackathon" data-project-group="hackathon"
+          role="tabpanel" aria-labelledby="tab-hackathon">
           <div class="projects-banner projects-banner--featured">
-            <h3 class="projects-group-title" data-i18n="groupHackathonTitle">Hack4Good | ADEME</h3>
-            <p class="projects-group-desc" data-i18n="groupHackathonDesc">24 h pour concevoir et livrer une solution, avec une équipe formée sur place.</p>
+            <p class="banner-big" aria-hidden="true">24 h</p>
+            <div class="banner-text">
+              <h3 class="projects-group-title" data-i18n="groupHackathonTitle">Hack4Good · ADEME</h3>
+              <p class="projects-group-desc" data-i18n="groupHackathonDesc">24 h pour concevoir et livrer une solution, avec une équipe formée sur place.</p>
+            </div>
           </div>
 
-          <div class="projects-row" data-project-row="hackathon" role="list" aria-label="Projets Hackathon">
+          <div class="projects-row" role="list">
 
             <!-- EcoPrompt -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/hackathon/ecoprompt.jpg"
-                  alt="EcoPrompt" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/hackathon/ecoprompt.jpg" alt="EcoPrompt"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeHackathon">Hackathon 24 h</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pEcoPromptTitle">EcoPrompt</h4>
                 <p class="project-meta" data-i18n="pEcoPromptMeta">HTML, CSS, JavaScript</p>
                 <p class="project-desc" data-i18n="pEcoPromptDesc">Outil web qui estime l'impact énergétique et carbone d'un prompt envoyé à une IA, pour encourager un usage plus sobre.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/HACK4GOOD" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de EcoPrompt sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">HTML</span>
                   <span class="tag">CSS</span>
                   <span class="tag">JavaScript</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/HACK4GOOD" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de EcoPrompt sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
             <!-- NeuroChat -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/hackathon/neurochat.jpg"
-                  alt="NeuroChat" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/hackathon/neurochat.jpg" alt="NeuroChat"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeHackathon">Hackathon 24 h</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pNeuroChatTitle">NeuroChat</h4>
                 <p class="project-meta" data-i18n="pNeuroChatMeta">Python, API Gemini, CustomTkinter</p>
                 <p class="project-desc" data-i18n="pNeuroChatDesc">Assistant qui choisit automatiquement le modèle Gemini adapté à la complexité de chaque question (score de 0 à 100), avec bascule automatique en cas d'échec.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/Neipee/adaptation-dynamique-de-mod-le-d-ia" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de NeuroChat sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">Python</span>
                   <span class="tag">Gemini</span>
                   <span class="tag" data-i18n="tagAI">IA</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/Neipee/adaptation-dynamique-de-mod-le-d-ia" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de NeuroChat sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Hackathon">
-            <button class="arrow-btn" type="button" data-project-prev="hackathon" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="hackathon" aria-label="Suivant">›</button>
-          </div>
         </div>
-
         <!-- ===== DÉVELOPPEMENT LOGICIEL ===== -->
-        <div class="projects-group is-hidden" id="group-dev" data-project-group="dev" role="tabpanel">
+        <div class="projects-group is-hidden" id="group-dev" data-project-group="dev"
+          role="tabpanel" aria-labelledby="tab-dev">
           <div class="projects-banner">
             <h3 class="projects-group-title" data-i18n="groupDevTitle">Développement logiciel</h3>
             <p class="projects-group-desc" data-i18n="groupDevDesc">Applications et jeux en Python et C++, avec une architecture pensée pour évoluer.</p>
           </div>
 
-          <div class="projects-row" data-project-row="dev" role="list" aria-label="Projets Développement logiciel">
+          <div class="projects-row" role="list">
 
             <!-- AlternTrack -->
-            <article class="project-card" role="listitem">
-              <div class="project-media project-media--empty" aria-hidden="true">
-                <span>AlternTrack</span>
-              </div>
-              <div class="project-body">
+            <article class="project-card reveal" role="listitem">
+              <div class="project-media project-media--empty">
+                <span class="project-media-name" aria-hidden="true">AlternTrack</span>
                 <div class="project-badges">
                   <span class="badge">2026</span>
                   <span class="badge badge--type" data-i18n="badgePerso">Projet perso</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pAlternTrackTitle">AlternTrack</h4>
                 <p class="project-meta" data-i18n="pAlternTrackMeta">Python (Flask), PostgreSQL (Supabase), API Gemini, Bootstrap</p>
-                <p class="project-desc" data-i18n="pAlternTrackDesc">Application web de suivi de candidatures d'alternance. Une IA (Gemini, Groq en secours) extrait les informations des offres. Multi-utilisateur, export PDF, pensée mobile d'abord.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://alterntrack.onrender.com" target="_blank" rel="noopener noreferrer"
-                    aria-label="Voir AlternTrack en ligne (ouvre un nouvel onglet)" data-i18n="btnLive">Voir en ligne</a>
-                  <a class="project-btn" href="https://github.com/bilal-allouch/alterntrack" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de AlternTrack sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
+                <p class="project-desc" data-i18n="pAlternTrackDesc">Suivi de mes candidatures d'alternance, avec extraction automatique des offres par IA. Multi-utilisateur, export PDF, en ligne.</p>
                 <div class="project-tags">
                   <span class="tag">Flask</span>
                   <span class="tag">PostgreSQL</span>
                   <span class="tag" data-i18n="tagAI">IA</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn project-btn--primary" href="https://alterntrack.onrender.com" target="_blank" rel="noopener noreferrer"
+                    aria-label="Voir AlternTrack en ligne (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg><span data-i18n="btnLive">Voir en ligne</span></a>
+                  <a class="project-btn" href="https://github.com/bilal-allouch/alterntrack" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de AlternTrack sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
             <!-- Game of Life -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/dev/game-of-life.jpg"
-                  alt="Game of Life" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/dev/game-of-life.jpg" alt="Game of Life"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pGameOfLifeTitle">Game of Life</h4>
                 <p class="project-meta" data-i18n="pGameOfLifeMeta">C++, SFML, MVC, design patterns</p>
                 <p class="project-desc" data-i18n="pGameOfLifeDesc">Jeu de la Vie en C++ orienté objet : architecture MVC, patterns Observer et Strategy, affichage console et graphique, tests unitaires.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/game-of-life-poo-cpp" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de Game of Life sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">C++</span>
                   <span class="tag">SFML</span>
                   <span class="tag">MVC</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/game-of-life-poo-cpp" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Game of Life sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
             <!-- Snake -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/dev/snake.jpg"
-                  alt="Snake" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/dev/snake.jpg" alt="Snake"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025</span>
                   <span class="badge badge--type" data-i18n="badgePerso">Projet perso</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pSnakeTitle">Snake</h4>
                 <p class="project-meta" data-i18n="pSnakeMeta">C++17, SFML, UML</p>
                 <p class="project-desc" data-i18n="pSnakeDesc">Snake en C++17 : boucle de jeu, gestion d'états, collisions et difficulté progressive, avec une architecture documentée en UML.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/snake-sfml" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de Snake sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">C++17</span>
                   <span class="tag">SFML</span>
                   <span class="tag">UML</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/snake-sfml" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Snake sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Développement logiciel">
-            <button class="arrow-btn" type="button" data-project-prev="dev" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="dev" aria-label="Suivant">›</button>
-          </div>
         </div>
-
         <!-- ===== WEB ===== -->
-        <div class="projects-group is-hidden" id="group-web" data-project-group="web" role="tabpanel">
+        <div class="projects-group is-hidden" id="group-web" data-project-group="web"
+          role="tabpanel" aria-labelledby="tab-web">
           <div class="projects-banner">
             <h3 class="projects-group-title" data-i18n="groupWebTitle">Web</h3>
             <p class="projects-group-desc" data-i18n="groupWebDesc">Applications web complètes, de la base de données au déploiement.</p>
           </div>
 
-          <div class="projects-row" data-project-row="web" role="list" aria-label="Projets Web">
+          <div class="projects-row" role="list">
 
             <!-- Plateforme de stages -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/web/projet-web.jpg"
-                  alt="Plateforme de stages" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/web/projet-web.jpg" alt="Plateforme de stages"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pWebPlatformTitle">Plateforme de stages</h4>
                 <p class="project-meta" data-i18n="pWebPlatformMeta">PHP, MySQL, JavaScript, Docker</p>
                 <p class="project-desc" data-i18n="pWebPlatformDesc">Site de recherche de stages avec 4 rôles (admin, pilote, étudiant, visiteur), recherche avancée, candidatures et wish-list. Architecture MVC, déploiement Docker.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/juDev-ske/ProjetWeb" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de Plateforme de stages sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">PHP</span>
                   <span class="tag">MySQL</span>
                   <span class="tag">Docker</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/juDev-ske/ProjetWeb" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Plateforme de stages sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Web">
-            <button class="arrow-btn" type="button" data-project-prev="web" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="web" aria-label="Suivant">›</button>
-          </div>
         </div>
-
-        <!-- ===== RÉSEAUX & CYBERSÉCURITÉ ===== -->
-        <div class="projects-group is-hidden" id="group-reseau" data-project-group="reseau" role="tabpanel">
+        <!-- ===== RÉSEAUX &amp; CYBERSÉCURITÉ ===== -->
+        <div class="projects-group is-hidden" id="group-reseau" data-project-group="reseau"
+          role="tabpanel" aria-labelledby="tab-reseau">
           <div class="projects-banner">
             <h3 class="projects-group-title" data-i18n="groupReseauTitle">Réseaux &amp; cybersécurité</h3>
             <p class="projects-group-desc" data-i18n="groupReseauDesc">Conception et sécurisation d'infrastructures réseau et système sur plusieurs sites.</p>
           </div>
 
-          <div class="projects-row" data-project-row="reseau" role="list" aria-label="Projets Réseaux &amp; cybersécurité">
+          <div class="projects-row" role="list">
 
             <!-- NeoLink Industries -->
-            <article class="project-card" role="listitem">
-              <div class="project-media project-media--empty" aria-hidden="true">
-                <span>NeoLink Industries</span>
-              </div>
-              <div class="project-body">
+            <article class="project-card reveal" role="listitem">
+              <div class="project-media">
+                <img src="assets/img/projects/reseau/neolink.png" alt="Projet NeoLink Industries, sécurité du système d'information"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2026-27</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pNeoLinkTitle">NeoLink Industries : SI sécurisé multi-sites</h4>
                 <p class="project-meta" data-i18n="pNeoLinkMeta">Proxmox, Active Directory, OPNsense, PowerShell, Zabbix</p>
-                <p class="project-desc" data-i18n="pNeoLinkDesc">Refonte complète du SI d'une PME industrielle de 75 salariés sur 2 sites. Maquette Proxmox d'une quinzaine de VM : réseau segmenté par VLAN, 3 pare-feu avec matrice de flux, AD redondant avec RODC sur le site distant, PKI, VPN site-à-site, supervision Zabbix et 10 scripts PowerShell qui automatisent le cycle de vie des comptes.</p>
+                <p class="project-desc" data-i18n="pNeoLinkDesc">Refonte du SI d'une PME de 75 salariés sur 2 sites : une quinzaine de VM sous Proxmox, VLAN, 3 pare-feu, AD redondant, VPN et supervision.</p>
                 <div class="project-tags">
                   <span class="tag">Proxmox</span>
                   <span class="tag">Active Directory</span>
@@ -633,16 +641,16 @@
             </article>
 
             <!-- FunkyTown -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/reseau/funkytown.jpg"
-                  alt="FunkyTown" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/reseau/funkytown.jpg" alt="FunkyTown"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pFunkyTownTitle">FunkyTown : réseau multi-sites</h4>
                 <p class="project-meta" data-i18n="pFunkyTownMeta">Cisco Packet Tracer, VLAN, routage, IPv6</p>
                 <p class="project-desc" data-i18n="pFunkyTownDesc">Conception d'un réseau multi-sites : VLAN, routage inter-VLAN, DHCP/DNS, Wi-Fi, accès SSH sécurisé et liaison IPv6 vers un datacenter.</p>
@@ -655,59 +663,54 @@
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Réseaux &amp; cybersécurité">
-            <button class="arrow-btn" type="button" data-project-prev="reseau" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="reseau" aria-label="Suivant">›</button>
-          </div>
         </div>
-
-        <!-- ===== EMBARQUÉ & IOT ===== -->
-        <div class="projects-group is-hidden" id="group-embarque" data-project-group="embarque" role="tabpanel">
+        <!-- ===== EMBARQUÉ &amp; IOT ===== -->
+        <div class="projects-group is-hidden" id="group-embarque" data-project-group="embarque"
+          role="tabpanel" aria-labelledby="tab-embarque">
           <div class="projects-banner">
             <h3 class="projects-group-title" data-i18n="groupEmbarqueTitle">Embarqué &amp; IoT</h3>
             <p class="projects-group-desc" data-i18n="groupEmbarqueDesc">Prototypes Arduino qui relient capteurs, électronique et programme.</p>
           </div>
 
-          <div class="projects-row" data-project-row="embarque" role="list" aria-label="Projets Embarqué &amp; IoT">
+          <div class="projects-row" role="list">
 
             <!-- Worldwide Weather Watcher -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/embarque/worldwide-weather-watcher.jpg"
-                  alt="Worldwide Weather Watcher" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/embarque/worldwide-weather-watcher.jpg" alt="Worldwide Weather Watcher"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2025-26</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pWeatherTitle">Worldwide Weather Watcher</h4>
                 <p class="project-meta" data-i18n="pWeatherMeta">Arduino, capteurs, carte SD, RTC</p>
                 <p class="project-desc" data-i18n="pWeatherDesc">Station météo embarquée : capteurs, horodatage, enregistrement CSV sur carte SD, plusieurs modes de fonctionnement et sauvegarde EEPROM vérifiée par CRC.</p>
-                <div class="project-actions">
-                  <a class="project-btn" href="https://github.com/bilal-allouch/worldwide-weather-watcher" target="_blank" rel="noopener noreferrer"
-                    aria-label="Code source de Worldwide Weather Watcher sur GitHub (ouvre un nouvel onglet)">GitHub</a>
-                </div>
                 <div class="project-tags">
                   <span class="tag">Arduino</span>
                   <span class="tag">RTC</span>
                   <span class="tag">EEPROM</span>
                 </div>
+                <div class="project-actions">
+                  <a class="project-btn" href="https://github.com/bilal-allouch/worldwide-weather-watcher" target="_blank" rel="noopener noreferrer"
+                    aria-label="Code source de Worldwide Weather Watcher sur GitHub (ouvre un nouvel onglet)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                </div>
               </div>
             </article>
 
             <!-- Strongbox 3000 -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/embarque/strongbox3000.jpg"
-                  alt="Strongbox 3000" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/embarque/strongbox3000.jpg" alt="Strongbox 3000"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2024-25</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pStrongboxTitle">Strongbox 3000</h4>
                 <p class="project-meta" data-i18n="pStrongboxMeta">Arduino, logique combinatoire, électronique</p>
                 <p class="project-desc" data-i18n="pStrongboxDesc">Prototype de coffre-fort sécurisé : logique combinatoire (Karnaugh), circuit de validation et programme Arduino d'authentification.</p>
@@ -720,33 +723,28 @@
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Embarqué &amp; IoT">
-            <button class="arrow-btn" type="button" data-project-prev="embarque" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="embarque" aria-label="Suivant">›</button>
-          </div>
         </div>
-
-        <!-- ===== DATA & SIMULATION ===== -->
-        <div class="projects-group is-hidden" id="group-data" data-project-group="data" role="tabpanel">
+        <!-- ===== DATA &amp; SIMULATION ===== -->
+        <div class="projects-group is-hidden" id="group-data" data-project-group="data"
+          role="tabpanel" aria-labelledby="tab-data">
           <div class="projects-banner">
             <h3 class="projects-group-title" data-i18n="groupDataTitle">Data &amp; simulation</h3>
             <p class="projects-group-desc" data-i18n="groupDataDesc">Bases de données, simulations physiques et traitement du signal.</p>
           </div>
 
-          <div class="projects-row" data-project-row="data" role="list" aria-label="Projets Data &amp; simulation">
+          <div class="projects-row" role="list">
 
             <!-- Qualité de l'air -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/data/qualite-air.jpg"
-                  alt="Qualité de l&#x27;air" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/data/qualite-air.jpg" alt="Qualité de l&#x27;air"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2024-25</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pAirTitle">Qualité de l'air</h4>
                 <p class="project-meta" data-i18n="pAirMeta">MySQL, modélisation, SQL</p>
                 <p class="project-desc" data-i18n="pAirDesc">Base de données qui centralise des mesures publiques de capteurs : modélisation MCD/MLD, requêtes avancées et gestion des droits.</p>
@@ -758,17 +756,17 @@
               </div>
             </article>
 
-            <!-- Fast & Furious -->
-            <article class="project-card" role="listitem">
+            <!-- Fast &amp; Furious -->
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/data/fast-and-furious.jpg"
-                  alt="Fast &amp; Furious" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/data/fast-and-furious.jpg" alt="Fast &amp; Furious"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2024-25</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pFastTitle">Fast &amp; Furious</h4>
                 <p class="project-meta" data-i18n="pFastMeta">Python, Jupyter, modélisation physique</p>
                 <p class="project-desc" data-i18n="pFastDesc">Simulation d'un circuit (pente, looping, saut) : calcul des vitesses minimales et comparaison de modèles physiques.</p>
@@ -781,16 +779,16 @@
             </article>
 
             <!-- Escape No Game -->
-            <article class="project-card" role="listitem">
+            <article class="project-card reveal" role="listitem">
               <div class="project-media">
-                <img src="assets/img/projects/data/escape-no-game.jpg"
-                  alt="Escape No Game" width="400" height="170" loading="lazy" />
-              </div>
-              <div class="project-body">
+                <img src="assets/img/projects/data/escape-no-game.jpg" alt="Escape No Game"
+                  width="640" height="360" loading="lazy" />
                 <div class="project-badges">
                   <span class="badge">2024-25</span>
                   <span class="badge badge--type" data-i18n="badgeTeam">Projet d'équipe</span>
                 </div>
+              </div>
+              <div class="project-body">
                 <h4 class="project-title" data-i18n="pEscapeTitle">Escape No Game</h4>
                 <p class="project-meta" data-i18n="pEscapeMeta">Python, traitement du signal</p>
                 <p class="project-desc" data-i18n="pEscapeDesc">Preuve de concept de transmission d'un message par son haute fréquence : chaîne émission/réception, filtrage et analyse fréquentielle.</p>
@@ -803,11 +801,6 @@
             </article>
 
           </div>
-
-          <div class="projects-arrows" role="group" aria-label="Navigation projets Data &amp; simulation">
-            <button class="arrow-btn" type="button" data-project-prev="data" aria-label="Précédent">‹</button>
-            <button class="arrow-btn" type="button" data-project-next="data" aria-label="Suivant">›</button>
-          </div>
         </div>
 
       </div>
@@ -816,37 +809,55 @@
     <!-- ======== RECHERCHE D'ALTERNANCE ======== -->
     <section class="alternance" id="alternance" aria-labelledby="alternance-title">
       <div class="container">
-
-        <h2 class="section-title center" id="alternance-title">
-          <span data-i18n="altTitle">Recherche d'alternance</span>
-        </h2>
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">05</p>
+          <h2 class="section-title" id="alternance-title"><span data-i18n="altTitle">Recherche d'alternance</span></h2>
+        </header>
 
         <div class="alternance-grid">
-          <dl class="alternance-card alternance-facts">
+          <dl class="card alternance-facts reveal">
             <div class="alternance-fact">
-              <dt data-i18n="altTrainingLabel">Formation</dt>
-              <dd data-i18n="altTraining">Cycle ingénieur informatique, CESI Rouen (2026-2029)</dd>
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"></use></svg></span>
+              <div>
+                <dt data-i18n="altTrainingLabel">Formation</dt>
+                <dd data-i18n="altTraining">Cycle ingénieur informatique, CESI Rouen (2026-2029)</dd>
+              </div>
             </div>
             <div class="alternance-fact">
-              <dt data-i18n="altDurationLabel">Durée</dt>
-              <dd data-i18n="altDuration">3 ans</dd>
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg></span>
+              <div>
+                <dt data-i18n="altDurationLabel">Durée</dt>
+                <dd data-i18n="altDuration">3 ans</dd>
+              </div>
             </div>
             <div class="alternance-fact">
-              <dt data-i18n="altAvailabilityLabel">Disponibilité</dt>
-              <dd data-i18n="altAvailability">Dès maintenant, prêt à signer</dd>
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
+              <div>
+                <dt data-i18n="altAvailabilityLabel">Disponibilité</dt>
+                <dd data-i18n="altAvailability">Dès maintenant, prêt à signer</dd>
+              </div>
             </div>
             <div class="alternance-fact">
-              <dt data-i18n="altFieldsLabel">Domaines</dt>
-              <dd data-i18n="altFields">Développement logiciel, web, systèmes et réseaux</dd>
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg></span>
+              <div>
+                <dt data-i18n="altFieldsLabel">Domaines</dt>
+                <dd data-i18n="altFields">Développement logiciel, web, systèmes et réseaux</dd>
+              </div>
             </div>
             <div class="alternance-fact">
-              <dt data-i18n="altLocationLabel">Lieu</dt>
-              <dd data-i18n="altLocation">Rouen et alentours</dd>
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
+              <div>
+                <dt data-i18n="altLocationLabel">Lieu</dt>
+                <dd data-i18n="altLocation">Partout en France, mobile (permis B)</dd>
+              </div>
             </div>
           </dl>
 
-          <div class="alternance-card alternance-rhythm">
-            <h3 class="alternance-rhythm-title" data-i18n="altRhythmLabel">Rythme</h3>
+          <div class="card alternance-rhythm reveal">
+            <div class="alternance-rhythm-head">
+              <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span>
+              <h3 class="alternance-rhythm-title" data-i18n="altRhythmLabel">Rythme</h3>
+            </div>
             <div class="alternance-rhythm-media">
               <img src="assets/img/rythme-alternance.png"
                 alt="Calendrier du rythme d'alternance école / entreprise, cycle ingénieur CESI Rouen 2026-2029"
@@ -856,61 +867,45 @@
           </div>
         </div>
 
-        <div class="alternance-actions">
+        <div class="alternance-actions reveal">
           <a class="btn primary" href="assets/docs/Bilal-Allouch-CV.pdf"
             download="Bilal-Allouch-CV.pdf" aria-label="Télécharger le CV (PDF)">
-            <span data-i18n="altDownload">Télécharger mon CV</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg><span data-i18n="altDownload">Télécharger mon CV</span>
           </a>
         </div>
-
       </div>
     </section>
 
     <!-- ======== CONTACT ======== -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-
-        <div class="contact-head">
-          <h2 class="section-title center" id="contact-title">
-            <span data-i18n="contactTitle">Contact</span>
-          </h2>
-
-          <p class="contact-subtitle" data-i18n="contactSubtitle">
-            Pour parler d'une alternance, écrivez-moi ou appelez-moi.
-          </p>
-        </div>
+        <header class="section-head reveal">
+          <p class="section-index" aria-hidden="true">06</p>
+          <h2 class="section-title" id="contact-title"><span data-i18n="contactTitle">Contact</span></h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">Pour parler d'une alternance, écrivez-moi ou appelez-moi.</p>
+        </header>
 
         <div class="contact-grid">
-          <div class="contact-visual" aria-hidden="true">
-            <div class="contact-image-wrap">
-              <img
-                src="assets/img/contact-avatar.webp"
-                alt="Illustration de contact"
-                width="420"
-                height="420" />
-            </div>
+          <div class="contact-visual reveal" aria-hidden="true">
+            <img src="assets/img/contact-avatar.webp" alt="Illustration de contact"
+              width="420" height="420" loading="lazy" />
           </div>
 
-          <div class="contact-card">
+          <div class="card contact-card reveal">
             <h3 class="contact-card-title" data-i18n="contactInfoTitle">Coordonnées</h3>
+            <p class="contact-card-subtitle" data-i18n="contactInfoSubtitle">Disponible dès maintenant pour une alternance de 3 ans.</p>
 
-            <p class="contact-card-subtitle" data-i18n="contactInfoSubtitle">
-              Disponible dès maintenant pour une alternance de 3 ans.
-            </p>
-
-            <address class="contact-list" style="font-style: normal;">
-
+            <address class="contact-list">
               <div class="contact-item">
-                <div class="contact-icon" aria-hidden="true">✉</div>
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></span>
                 <div class="contact-text">
                   <span class="contact-label" data-i18n="emailLabel">Email</span>
-                  <a href="mailto:bilalallouch20@hotmail.com" class="contact-link"
-                    aria-label="Envoyer un email">bilalallouch20@hotmail.com</a>
+                  <a href="mailto:bilalallouch20@hotmail.com" class="contact-link" aria-label="Envoyer un email">bilalallouch20@hotmail.com</a>
                 </div>
               </div>
 
               <div class="contact-item">
-                <div class="contact-icon" aria-hidden="true">☎</div>
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg></span>
                 <div class="contact-text">
                   <span class="contact-label" data-i18n="phoneLabel">Téléphone</span>
                   <a href="tel:+33753911049" class="contact-link">+33 7 53 91 10 49</a>
@@ -918,35 +913,28 @@
               </div>
 
               <div class="contact-item">
-                <div class="contact-icon" aria-hidden="true"><i class="fab fa-github"></i></div>
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></span>
                 <div class="contact-text">
                   <span class="contact-label" data-i18n="githubLabel">GitHub</span>
-                  <a href="https://github.com/bilal-allouch" class="contact-link"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Profil GitHub (ouvre un nouvel onglet)">github.com/bilal-allouch</a>
+                  <a href="https://github.com/bilal-allouch" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub (ouvre un nouvel onglet)">github.com/bilal-allouch</a>
                 </div>
               </div>
 
               <div class="contact-item">
-                <div class="contact-icon" aria-hidden="true">in</div>
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg></span>
                 <div class="contact-text">
                   <span class="contact-label" data-i18n="linkedinLabel">LinkedIn</span>
-                  <a href="https://www.linkedin.com/in/bilal-allouch" class="contact-link"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Profil LinkedIn (ouvre un nouvel onglet)">linkedin.com/in/bilal-allouch</a>
+                  <a href="https://www.linkedin.com/in/bilal-allouch" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn (ouvre un nouvel onglet)">linkedin.com/in/bilal-allouch</a>
                 </div>
               </div>
 
               <div class="contact-item">
-                <div class="contact-icon" aria-hidden="true">▶</div>
+                <span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-video"></use></svg></span>
                 <div class="contact-text">
                   <span class="contact-label" data-i18n="vimeoLabel">Vimeo</span>
-                  <a href="https://vimeo.com/user249616007" class="contact-link"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Profil Vimeo (ouvre un nouvel onglet)">vimeo.com/user249616007</a>
+                  <a href="https://vimeo.com/user249616007" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Profil Vimeo (ouvre un nouvel onglet)">vimeo.com/user249616007</a>
                 </div>
               </div>
-
             </address>
           </div>
         </div>
@@ -955,9 +943,16 @@
 
   </main>
 
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Bilal Allouch</p>
+      <a class="footer-top" href="#home"><span data-i18n="backToTop">Retour en haut</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg></a>
+    </div>
+  </footer>
+
   <script src="assets/js/translate.js"></script>
   <script src="assets/js/script.js"></script>
 
 </body>
 </html>
-<!-- Update CV -->

@@ -1,13 +1,15 @@
 /* ================================================================
    SCRIPT.JS | Portfolio Bilal Allouch
    ----------------------------------------------------------------
-     1. Helpers utilitaires
+     1. Helpers
      2. Thème (sombre / clair)
      3. Langue (français / anglais)
      4. Menu mobile (burger)
-     5. Navigation active
+     5. Navigation : fond au défilement, section active, soulignement
      6. Onglets des projets
-     7. Scroll horizontal des projets
+     7. Images manquantes (projets, rythme d'alternance)
+     8. Animations d'apparition
+     9. Pied de page
 ================================================================ */
 
 const root = document.documentElement;
@@ -17,75 +19,73 @@ const root = document.documentElement;
 ================================================================ */
 const getNavHeight = () => {
   const topbar = document.querySelector(".topbar");
-  return topbar ? topbar.offsetHeight : 86;
+  return topbar ? topbar.offsetHeight : 76;
+};
+
+/* Place un indicateur (trait de 1px de large) sous un élément,
+   en n'utilisant que transform : translate + scaleX.
+   gapY : distance sous l'élément (null = indicateur collé en bas du parent). */
+const placeIndicator = (indicator, target, inset = 0, gapY = null) => {
+  if (!indicator) return;
+  if (!target || target.offsetWidth === 0) {
+    indicator.style.transform = "translate(0, 0) scaleX(0)";
+    return;
+  }
+  const x = target.offsetLeft + inset;
+  const y = gapY === null ? 0 : target.offsetTop + target.offsetHeight + gapY;
+  const w = Math.max(target.offsetWidth - inset * 2, 0);
+  indicator.style.transform = `translate(${x}px, ${y}px) scaleX(${w})`;
 };
 
 /* ================================================================
    2. THÈME
 ================================================================ */
-const themeBtn  = document.getElementById("theme-btn");
-const themeBtnM = document.getElementById("theme-btn-m");
-
-const savedTheme = localStorage.getItem("theme") || "dark";
-root.setAttribute("data-theme", savedTheme);
+const themeButtons = [document.getElementById("theme-btn"), document.getElementById("theme-btn-m")].filter(Boolean);
 
 const updateThemeIcon = () => {
-  const currentTheme = root.getAttribute("data-theme");
-  const icon = currentTheme === "light" ? "🌙" : "☀️";
-  if (themeBtn)  themeBtn.textContent  = icon;
-  if (themeBtnM) themeBtnM.textContent = icon;
+  const isLight = root.getAttribute("data-theme") === "light";
+  themeButtons.forEach((btn) => {
+    const use = btn.querySelector("use");
+    if (use) use.setAttribute("href", isLight ? "#i-moon" : "#i-sun");
+  });
 };
 
 const toggleTheme = () => {
-  const currentTheme = root.getAttribute("data-theme");
-  const nextTheme    = currentTheme === "light" ? "dark" : "light";
+  const nextTheme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
   root.setAttribute("data-theme", nextTheme);
   localStorage.setItem("theme", nextTheme);
   updateThemeIcon();
 };
 
-if (themeBtn)  themeBtn.addEventListener("click", toggleTheme);
-if (themeBtnM) themeBtnM.addEventListener("click", toggleTheme);
-
+root.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+themeButtons.forEach((btn) => btn.addEventListener("click", toggleTheme));
 updateThemeIcon();
 
 /* ================================================================
    3. LANGUE
 ================================================================ */
-const langBtn  = document.getElementById("lang-btn");
-const langBtnM = document.getElementById("lang-btn-m");
+const langButtons = [document.getElementById("lang-btn"), document.getElementById("lang-btn-m")].filter(Boolean);
 
 let currentLang = localStorage.getItem("lang") || "fr";
 
 const applyLang = (lang) => {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const key   = element.getAttribute("data-i18n");
-    const value = translations?.[lang]?.[key];
-    if (value !== undefined) {
-      element.textContent = value;
-    }
+    const value = translations?.[lang]?.[element.getAttribute("data-i18n")];
+    if (value !== undefined) element.textContent = value;
   });
-  document.documentElement.lang = lang;
+  root.lang = lang;
   localStorage.setItem("lang", lang);
+  langButtons.forEach((btn) => { btn.textContent = lang === "fr" ? "EN" : "FR"; });
+  /* Les largeurs de texte changent : les indicateurs se recalent */
+  document.dispatchEvent(new CustomEvent("langchange"));
 };
 
-const updateLangButtons = () => {
-  const label = currentLang === "fr" ? "EN" : "FR";
-  if (langBtn)  langBtn.textContent  = label;
-  if (langBtnM) langBtnM.textContent = label;
-};
-
-const toggleLang = () => {
+langButtons.forEach((btn) => btn.addEventListener("click", () => {
   currentLang = currentLang === "fr" ? "en" : "fr";
   applyLang(currentLang);
-  updateLangButtons();
-};
-
-if (langBtn)  langBtn.addEventListener("click", toggleLang);
-if (langBtnM) langBtnM.addEventListener("click", toggleLang);
+}));
 
 applyLang(currentLang);
-updateLangButtons();
 
 /* ================================================================
    4. MENU MOBILE
@@ -94,225 +94,239 @@ const burger       = document.getElementById("burger");
 const mobileMenu   = document.getElementById("mobile-menu");
 const closeMenuBtn = document.getElementById("close-menu");
 
-const lockScroll = (lock) => {
-  document.body.style.overflow = lock ? "hidden" : "";
-};
-
-const openMenu = () => {
+const setMenu = (open) => {
   if (!mobileMenu) return;
-  mobileMenu.classList.add("is-open");
-  mobileMenu.setAttribute("aria-hidden", "false");
-  if (burger) burger.setAttribute("aria-expanded", "true");
-  lockScroll(true);
+  mobileMenu.classList.toggle("is-open", open);
+  mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+  if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open && closeMenuBtn) closeMenuBtn.focus();
+  if (!open && burger && mobileMenu.contains(document.activeElement)) burger.focus();
 };
 
-const closeMenu = () => {
-  if (!mobileMenu) return;
-  mobileMenu.classList.remove("is-open");
-  mobileMenu.setAttribute("aria-hidden", "true");
-  if (burger) burger.setAttribute("aria-expanded", "false");
-  lockScroll(false);
-};
-
-const toggleMenu = () => {
-  if (!mobileMenu) return;
-  const isOpen = mobileMenu.classList.contains("is-open");
-  isOpen ? closeMenu() : openMenu();
-};
-
-if (burger)       burger.addEventListener("click", toggleMenu);
-if (closeMenuBtn) closeMenuBtn.addEventListener("click", closeMenu);
+if (burger)       burger.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("is-open")));
+if (closeMenuBtn) closeMenuBtn.addEventListener("click", () => setMenu(false));
 
 if (mobileMenu) {
-  mobileMenu.addEventListener("click", (event) => {
-    if (event.target === mobileMenu) closeMenu();
-  });
-
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
+  mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 }
 
 window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape" && mobileMenu?.classList.contains("is-open")) setMenu(false);
+});
+
+/* Le menu se ferme si on repasse en affichage bureau */
+window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+  if (event.matches) setMenu(false);
 });
 
 /* ================================================================
-   5. NAVIGATION ACTIVE
+   5. NAVIGATION
 ================================================================ */
+const topbar       = document.querySelector(".topbar");
 const desktopLinks = document.querySelectorAll(".link");
 const mobileLinks  = document.querySelectorAll(".m-link");
+const navIndicator = document.querySelector(".nav-indicator");
+
+/* Fond opaque + ombre dès qu'on défile */
+const updateTopbar = () => {
+  if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+};
+window.addEventListener("scroll", updateTopbar, { passive: true });
+updateTopbar();
+
+let activeHash = "#home";
 
 const setActiveNav = (hash) => {
-  const target = hash || "#home";
+  activeHash = hash || "#home";
+  let activeLink = null;
   desktopLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("href") === target);
+    const isActive = link.getAttribute("href") === activeHash;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "true");
+      activeLink = link;
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
   mobileLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("href") === target);
+    link.classList.toggle("is-active", link.getAttribute("href") === activeHash);
   });
+  const inset = activeLink ? parseFloat(getComputedStyle(activeLink).paddingLeft) || 0 : 0;
+  placeIndicator(navIndicator, activeLink, inset);
 };
 
-window.addEventListener("hashchange", () => {
-  setActiveNav(location.hash || "#home");
-});
-
-setActiveNav(location.hash || "#home");
-
-/* IntersectionObserver */
-const sectionIds = ["home", "about", "experience", "skills", "projects", "alternance", "contact"];
-
-const sections = sectionIds
+const sections = ["home", "about", "experience", "skills", "projects", "alternance", "contact"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
-if ("IntersectionObserver" in window && sections.length) {
-  const navHeight = getNavHeight();
+/* Section active : la dernière dont le haut a passé le milieu de l'écran */
+const updateActiveSection = () => {
+  const line = getNavHeight() + window.innerHeight * 0.35;
+  let current = sections[0];
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= line) current = section;
+  });
+  /* En bas de page, la dernière section est active */
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = sections[sections.length - 1];
+  }
+  if (current && `#${current.id}` !== activeHash) setActiveNav(`#${current.id}`);
+};
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visibleEntry = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+let navTicking = false;
+window.addEventListener("scroll", () => {
+  if (navTicking) return;
+  navTicking = true;
+  requestAnimationFrame(() => {
+    updateActiveSection();
+    navTicking = false;
+  });
+}, { passive: true });
 
-      if (visibleEntry?.target?.id) {
-        setActiveNav(`#${visibleEntry.target.id}`);
-      }
-    },
-    {
-      root: null,
-      rootMargin: `-${navHeight + 12}px 0px -55% 0px`,
-      threshold: [0.15, 0.25, 0.35, 0.5]
-    }
-  );
+const refreshNav = () => setActiveNav(activeHash);
+window.addEventListener("resize", refreshNav);
+document.addEventListener("langchange", refreshNav);
+if (document.fonts?.ready) document.fonts.ready.then(refreshNav);
 
-  sections.forEach((section) => observer.observe(section));
-}
+setActiveNav(location.hash || "#home");
+updateActiveSection();
 
 /* ================================================================
    6. ONGLETS PROJETS
 ================================================================ */
 (function initProjectTabs() {
-  const tabs   = document.querySelectorAll("[data-project-tab]");
-  const groups = document.querySelectorAll("[data-project-group]");
-
+  const tabs      = document.querySelectorAll("[data-project-tab]");
+  const groups    = document.querySelectorAll("[data-project-group]");
+  const indicator = document.querySelector(".tabs-indicator");
   if (!tabs.length || !groups.length) return;
+
+  /* Nombre de projets par onglet, calculé depuis le contenu */
+  tabs.forEach((tab) => {
+    const group = document.querySelector(`[data-project-group="${tab.dataset.projectTab}"]`);
+    const count = tab.querySelector(".tab-count");
+    if (group && count) count.textContent = group.querySelectorAll(".project-card").length;
+  });
+
+  let activeTab = null;
 
   const setActiveTab = (target) => {
     tabs.forEach((tab) => {
       const isActive = tab.dataset.projectTab === target;
       tab.classList.toggle("is-active", isActive);
       tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      tab.tabIndex = isActive ? 0 : -1;
+      if (isActive) activeTab = tab;
     });
-
     groups.forEach((group) => {
-      const isTarget = group.dataset.projectGroup === target;
-      group.classList.toggle("is-hidden", !isTarget);
+      group.classList.toggle("is-hidden", group.dataset.projectGroup !== target);
     });
+    placeIndicator(indicator, activeTab, 0, 5);
   };
 
-  /* Affiche Hackathon par défaut */
   setActiveTab("hackathon");
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
       setActiveTab(tab.dataset.projectTab);
-      /* Sur mobile, garde l'onglet choisi visible dans la barre défilante */
+      /* Sur mobile, l'onglet choisi reste visible dans la barre défilante */
       tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     });
+
+    /* Navigation au clavier entre onglets (flèches, début, fin) */
+    tab.addEventListener("keydown", (event) => {
+      const keys = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const next = tabs[(keys[event.key] + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  const refresh = () => placeIndicator(indicator, activeTab, 0, 5);
+  window.addEventListener("resize", refresh);
+  document.addEventListener("langchange", refresh);
+  if (document.fonts?.ready) document.fonts.ready.then(refresh);
+})();
+
+/* ================================================================
+   7. IMAGES MANQUANTES
+================================================================ */
+const onImageMissing = (img, callback) => {
+  if (img.complete && img.naturalWidth === 0) {
+    callback();
+  } else {
+    img.addEventListener("error", callback, { once: true });
+  }
+};
+
+/* Projets : aplat neutre avec le nom du projet */
+document.querySelectorAll(".project-media img").forEach((img) => {
+  onImageMissing(img, () => {
+    const media = img.closest(".project-media");
+    if (!media) return;
+    const label = document.createElement("span");
+    label.className = "project-media-name";
+    label.setAttribute("aria-hidden", "true");
+    label.textContent = img.alt;
+    media.classList.add("project-media--empty");
+    img.replaceWith(label);
+  });
+});
+
+/* Rythme d'alternance : bloc "Calendrier disponible sur demande" */
+(function initRhythmFallback() {
+  const media = document.querySelector(".alternance-rhythm-media");
+  const img = media?.querySelector("img");
+  const fallback = media?.querySelector(".alternance-rhythm-empty");
+  if (!img || !fallback) return;
+  onImageMissing(img, () => {
+    img.remove();
+    fallback.hidden = false;
   });
 })();
 
 /* ================================================================
-   7. SCROLL HORIZONTAL PROJETS
+   8. ANIMATIONS D'APPARITION
+   La classe .js-anim (posée dans <head>) masque les .reveal.
+   Sans JS ou avec prefers-reduced-motion, tout reste visible.
 ================================================================ */
-const getScrollStep = (row) => {
-  const card = row.querySelector(".project-card");
-  if (!card) return 360;
-  const styles = window.getComputedStyle(row);
-  const gap = parseFloat(styles.columnGap || styles.gap || "0") || 22;
-  return card.getBoundingClientRect().width + gap;
-};
+(function initReveal() {
+  window.__revealReady = true;
 
-const bindHorizontalRow = (key) => {
-  const row        = document.querySelector(`[data-project-row="${key}"]`);
-  const prevButton = document.querySelector(`[data-project-prev="${key}"]`);
-  const nextButton = document.querySelector(`[data-project-next="${key}"]`);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    root.classList.remove("js-anim");
+    return;
+  }
+  if (!root.classList.contains("js-anim")) return;
 
-  if (!row) return;
+  const items = document.querySelectorAll(".reveal");
 
-  if (prevButton) {
-    prevButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      row.scrollBy({ left: -getScrollStep(row), behavior: "smooth" });
+  /* Cascade : 80 ms entre éléments frères */
+  const counters = new Map();
+  items.forEach((item) => {
+    const parent = item.parentElement;
+    const index = counters.get(parent) || 0;
+    counters.set(parent, index + 1);
+    item.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 80}ms`);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);   /* une seule fois */
     });
-  }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
 
-  if (nextButton) {
-    nextButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      row.scrollBy({ left: getScrollStep(row), behavior: "smooth" });
-    });
-  }
-
-  row.addEventListener(
-    "wheel",
-    (event) => {
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        event.preventDefault();
-        row.scrollBy({ left: event.deltaY, behavior: "auto" });
-      }
-    },
-    { passive: false }
-  );
-};
-
-/* Initialise le scroll pour tous les groupes */
-document.querySelectorAll("[data-project-row]").forEach((row) => {
-  bindHorizontalRow(row.dataset.projectRow);
-});
-
-/* ================================================================
-   8. IMAGES PROJETS MANQUANTES
-   Remplace une image introuvable par un fond neutre avec le nom du projet.
-================================================================ */
-const showImageFallback = (img) => {
-  const media = img.closest(".project-media");
-  if (!media) return;
-  const label = document.createElement("span");
-  label.textContent = img.alt;
-  media.classList.add("project-media--empty");
-  media.setAttribute("aria-hidden", "true");
-  media.replaceChildren(label);
-};
-
-document.querySelectorAll(".project-media img").forEach((img) => {
-  if (img.complete && img.naturalWidth === 0) {
-    showImageFallback(img);
-  } else {
-    img.addEventListener("error", () => showImageFallback(img), { once: true });
-  }
-});
-
-/* ================================================================
-   9. RYTHME D'ALTERNANCE
-   Si l'image du calendrier est absente, affiche le bloc de remplacement.
-================================================================ */
-(function initRhythmFallback() {
-  const media = document.querySelector(".alternance-rhythm-media");
-  if (!media) return;
-  const img      = media.querySelector("img");
-  const fallback = media.querySelector(".alternance-rhythm-empty");
-  if (!img || !fallback) return;
-
-  const showFallback = () => {
-    img.remove();
-    fallback.hidden = false;
-  };
-
-  if (img.complete && img.naturalWidth === 0) {
-    showFallback();
-  } else {
-    img.addEventListener("error", showFallback, { once: true });
-  }
+  items.forEach((item) => observer.observe(item));
 })();
+
+/* ================================================================
+   9. PIED DE PAGE
+================================================================ */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

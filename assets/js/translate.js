@@ -23,6 +23,7 @@ const translations = {
 
     /* --- Hero --- */
     hi: "Bonjour, je suis",
+    heroBadge: "Disponible dès maintenant",
 
     heroRole:  "Étudiant ingénieur en informatique | CESI Rouen",
     heroPitch: "Je cherche une alternance de 3 ans en informatique. Disponible dès maintenant, prêt à signer.",
@@ -39,7 +40,7 @@ const translations = {
     aboutTitle: "À propos de moi",
 
     aboutDescription:
-      "Arrivé du Liban à Rouen en 2024 pour mes études, j'ai appris à m'adapter vite : nouveau pays, nouvelle façon de travailler, nouvelle langue au quotidien. Je retrouve ce réflexe dans mes projets, du C++ au réseau d'entreprise, d'un hackathon de 24 h à un laboratoire de recherche. Ce qui me motive : comprendre un vrai problème et livrer une solution qui fonctionne.",
+      "Arrivé du Liban à Rouen en 2024 pour mes études, j'ai appris à m'adapter vite : nouveau pays, nouvelle façon de travailler, nouvelle langue au quotidien. Je retrouve ce réflexe dans chaque projet : je m'adapte vite à un nouveau sujet, une nouvelle équipe ou un nouvel outil. Ce qui me motive : comprendre un vrai problème et livrer une solution qui fonctionne.",
 
     projectsDone: "projets réalisés",
     statLabValue: "3 mois",
@@ -78,17 +79,16 @@ const translations = {
     tagResponsive:  "Responsive Design",
 
     /* --- Section Projets --- */
-    projectsKicker:   "PROJECTS / PROJETS",
     projectsTitle:    "Projets",
     projectsSubtitle: "Projets académiques, personnels et de hackathon, classés par domaine.",
 
     /* --- Onglets --- */
     tabHackathon: "Hackathon",
-    tabDev: "Développement logiciel",
+    tabDev: "Logiciel",
     tabWeb: "Web",
-    tabNetwork: "Réseaux & cybersécurité",
+    tabNetwork: "Réseaux & cyber",
     tabEmbedded: "Embarqué & IoT",
-    tabData: "Data & simulation",
+    tabData: "Data",
 
     /* --- Badges et boutons --- */
     badgeHackathon: "Hackathon 24 h",
@@ -104,7 +104,7 @@ const translations = {
     tagSignal: "Signal",
 
     /* --- Hackathon --- */
-    groupHackathonTitle: "Hack4Good | ADEME",
+    groupHackathonTitle: "Hack4Good · ADEME",
     groupHackathonDesc:  "24 h pour concevoir et livrer une solution, avec une équipe formée sur place.",
 
     pEcoPromptTitle: "EcoPrompt",
@@ -124,7 +124,7 @@ const translations = {
     pAlternTrackTitle: "AlternTrack",
     pAlternTrackMeta:  "Python (Flask), PostgreSQL (Supabase), API Gemini, Bootstrap",
     pAlternTrackDesc:
-      "Application web de suivi de candidatures d'alternance. Une IA (Gemini, Groq en secours) extrait les informations des offres. Multi-utilisateur, export PDF, pensée mobile d'abord.",
+      "Suivi de mes candidatures d'alternance, avec extraction automatique des offres par IA. Multi-utilisateur, export PDF, en ligne.",
 
     pGameOfLifeTitle: "Game of Life",
     pGameOfLifeMeta:  "C++, SFML, MVC, design patterns",
@@ -152,7 +152,7 @@ const translations = {
     pNeoLinkTitle: "NeoLink Industries : SI sécurisé multi-sites",
     pNeoLinkMeta:  "Proxmox, Active Directory, OPNsense, PowerShell, Zabbix",
     pNeoLinkDesc:
-      "Refonte complète du SI d'une PME industrielle de 75 salariés sur 2 sites. Maquette Proxmox d'une quinzaine de VM : réseau segmenté par VLAN, 3 pare-feu avec matrice de flux, AD redondant avec RODC sur le site distant, PKI, VPN site-à-site, supervision Zabbix et 10 scripts PowerShell qui automatisent le cycle de vie des comptes.",
+      "Refonte du SI d'une PME de 75 salariés sur 2 sites : une quinzaine de VM sous Proxmox, VLAN, 3 pare-feu, AD redondant, VPN et supervision.",
 
     pFunkyTownTitle: "FunkyTown : réseau multi-sites",
     pFunkyTownMeta:  "Cisco Packet Tracer, VLAN, routage, IPv6",
@@ -203,7 +203,7 @@ const translations = {
     altFieldsLabel: "Domaines",
     altFields: "Développement logiciel, web, systèmes et réseaux",
     altLocationLabel: "Lieu",
-    altLocation: "Rouen et alentours",
+    altLocation: "Partout en France, mobile (permis B)",
     altRhythmLabel: "Rythme",
     altRhythmFallback: "Calendrier disponible sur demande",
     altDownload: "Télécharger mon CV",
@@ -218,7 +218,10 @@ const translations = {
     phoneLabel:    "Téléphone",
     githubLabel:   "GitHub",
     linkedinLabel: "LinkedIn",
-    vimeoLabel:    "Vimeo"
+    vimeoLabel:    "Vimeo",
+
+    /* --- Footer --- */
+    backToTop: "Retour en haut"
   },
 
   /* ============================================================
@@ -238,6 +241,7 @@ const translations = {
 
     /* --- Hero --- */
     hi: "Hi, I'm",
+    heroBadge: "Available now",
 
     heroRole:  "Computer engineering student | CESI Rouen",
     heroPitch: "I am looking for a 3-year work-study position in computer science. Available now, ready to sign.",
@@ -254,7 +258,7 @@ const translations = {
     aboutTitle: "About Me",
 
     aboutDescription:
-      "I moved from Lebanon to Rouen in 2024 for my studies and learned to adapt quickly: a new country, a new way of working, a new language every day. I bring that same reflex to my projects, from C++ to enterprise networks, from a 24-hour hackathon to a research lab. What drives me: understanding a real problem and delivering a solution that works.",
+      "I moved from Lebanon to Rouen in 2024 for my studies and learned to adapt quickly: a new country, a new way of working, a new language every day. I bring that same reflex to every project: I adapt quickly to a new subject, a new team or a new tool. What drives me: understanding a real problem and delivering a solution that works.",
 
     projectsDone: "projects completed",
     statLabValue: "3 months",
@@ -293,17 +297,16 @@ const translations = {
     tagResponsive:  "Responsive Design",
 
     /* --- Projects --- */
-    projectsKicker:   "PROJECTS",
     projectsTitle:    "Projects",
     projectsSubtitle: "Academic, personal and hackathon projects, sorted by field.",
 
     /* --- Tabs --- */
     tabHackathon: "Hackathon",
-    tabDev: "Software development",
+    tabDev: "Software",
     tabWeb: "Web",
-    tabNetwork: "Networks & cybersecurity",
+    tabNetwork: "Networks & security",
     tabEmbedded: "Embedded & IoT",
-    tabData: "Data & simulation",
+    tabData: "Data",
 
     /* --- Badges and buttons --- */
     badgeHackathon: "24-hour hackathon",
@@ -319,7 +322,7 @@ const translations = {
     tagSignal: "Signal",
 
     /* --- Hackathon --- */
-    groupHackathonTitle: "Hack4Good | ADEME",
+    groupHackathonTitle: "Hack4Good · ADEME",
     groupHackathonDesc:  "24 hours to design and deliver a solution, with a team formed on the spot.",
 
     pEcoPromptTitle: "EcoPrompt",
@@ -339,7 +342,7 @@ const translations = {
     pAlternTrackTitle: "AlternTrack",
     pAlternTrackMeta:  "Python (Flask), PostgreSQL (Supabase), Gemini API, Bootstrap",
     pAlternTrackDesc:
-      "Web app for tracking work-study applications. An AI (Gemini, with Groq as backup) extracts the key details from job offers. Multi-user, PDF export, mobile-first.",
+      "Tracks my work-study applications, with automatic AI extraction of job offers. Multi-user, PDF export, live online.",
 
     pGameOfLifeTitle: "Game of Life",
     pGameOfLifeMeta:  "C++, SFML, MVC, design patterns",
@@ -367,7 +370,7 @@ const translations = {
     pNeoLinkTitle: "NeoLink Industries: secure multi-site IT system",
     pNeoLinkMeta:  "Proxmox, Active Directory, OPNsense, PowerShell, Zabbix",
     pNeoLinkDesc:
-      "Complete overhaul of the IT system of a 75-employee industrial SME across 2 sites. Proxmox lab of around fifteen VMs: VLAN-segmented network, 3 firewalls with a flow matrix, redundant AD with an RODC at the remote site, PKI, site-to-site VPN, Zabbix monitoring and 10 PowerShell scripts that automate the account lifecycle.",
+      "IT system overhaul for a 75-employee SME across 2 sites: around fifteen VMs on Proxmox, VLANs, 3 firewalls, redundant AD, VPN and monitoring.",
 
     pFunkyTownTitle: "FunkyTown: multi-site network",
     pFunkyTownMeta:  "Cisco Packet Tracer, VLAN, routing, IPv6",
@@ -418,7 +421,7 @@ const translations = {
     altFieldsLabel: "Fields",
     altFields: "Software development, web, systems and networks",
     altLocationLabel: "Location",
-    altLocation: "Rouen and surrounding area",
+    altLocation: "Anywhere in France, mobile (driving licence)",
     altRhythmLabel: "Schedule",
     altRhythmFallback: "Schedule available on request",
     altDownload: "Download my CV",
@@ -433,6 +436,9 @@ const translations = {
     phoneLabel:    "Phone",
     githubLabel:   "GitHub",
     linkedinLabel: "LinkedIn",
-    vimeoLabel:    "Vimeo"
+    vimeoLabel:    "Vimeo",
+
+    /* --- Footer --- */
+    backToTop: "Back to top"
   }
 };
