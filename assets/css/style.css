@@ -937,6 +937,64 @@ html[data-theme="light"] .project-tags .tag {
 .arrow-btn:hover { background: var(--panel-2); transform: translateY(-1px); }
 
 /* ===================
+   ALTERNANCE | Mobile
+=================== */
+.alternance { padding: 80px 0; }
+
+.alternance-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.alternance-card {
+  border-radius: calc(var(--radius) + 6px);
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.alternance-facts { display: grid; gap: 16px; }
+.alternance-fact dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.alternance-fact dd { font-weight: 800; line-height: 1.5; }
+
+.alternance-rhythm-title { font-size: 18px; font-weight: 950; margin-bottom: 12px; }
+.alternance-rhythm-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+.alternance-rhythm-empty {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px dashed var(--stroke);
+  color: var(--muted);
+  font-weight: 800;
+}
+.alternance-rhythm-empty[hidden] { display: none; }
+
+.alternance-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* ===================
    CONTACT | Mobile
 =================== */
 .contact { padding: 80px 0; }
@@ -1055,6 +1113,7 @@ html[data-theme="light"] .project-tags .tag {
   .projects-row { grid-auto-columns: minmax(340px, 420px); }
   .about { padding-top: 90px; padding-bottom: 90px; }
   .contact { padding: 100px 0; }
+  .alternance { padding: 100px 0; }
   .skills-subtitle { margin-bottom: 60px; }
 
   .experience-card { padding: 32px; }
@@ -1127,6 +1186,8 @@ html[data-theme="light"] .project-tags .tag {
   }
 
   .contact-card-title { font-size: 34px; }
+
+  .alternance-grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
 /* ================================================================

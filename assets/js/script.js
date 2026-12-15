@@ -160,7 +160,7 @@ window.addEventListener("hashchange", () => {
 setActiveNav(location.hash || "#home");
 
 /* IntersectionObserver */
-const sectionIds = ["home", "about", "experience", "skills", "projects", "contact"];
+const sectionIds = ["home", "about", "experience", "skills", "projects", "alternance", "contact"];
 
 const sections = sectionIds
   .map((id) => document.getElementById(id))
@@ -293,3 +293,26 @@ document.querySelectorAll(".project-media img").forEach((img) => {
     img.addEventListener("error", () => showImageFallback(img), { once: true });
   }
 });
+
+/* ================================================================
+   9. RYTHME D'ALTERNANCE
+   Si l'image du calendrier est absente, affiche le bloc de remplacement.
+================================================================ */
+(function initRhythmFallback() {
+  const media = document.querySelector(".alternance-rhythm-media");
+  if (!media) return;
+  const img      = media.querySelector("img");
+  const fallback = media.querySelector(".alternance-rhythm-empty");
+  if (!img || !fallback) return;
+
+  const showFallback = () => {
+    img.remove();
+    fallback.hidden = false;
+  };
+
+  if (img.complete && img.naturalWidth === 0) {
+    showFallback();
+  } else {
+    img.addEventListener("error", showFallback, { once: true });
+  }
+})();

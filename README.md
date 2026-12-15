@@ -4,15 +4,15 @@ Portfolio personnel développé en HTML / CSS / JavaScript, hébergé sur GitHub
 
 ## Présentation
 
-Étudiant ingénieur informatique au CESI Rouen, actuellement stagiaire XR & Digital Twin Engineering au CESI LINEACT sur le projet VLF4EU.
+Étudiant ingénieur en informatique au CESI Rouen.
 
-Recherche une **alternance de 3 ans à partir de septembre 2026** en développement logiciel et systèmes informatiques.
+Recherche une **alternance de 3 ans** en informatique. Disponible dès maintenant, prêt à signer.
 
 ## Sections du portfolio
 
 - **Accueil** : Présentation rapide et liens de contact
 - **À propos** : Profil technique et parcours
-- **Expérience** : Stage CESI LINEACT / Projet VLF4EU
+- **Expérience** : Stage XR & Digital Twin au CESI LINEACT (avril à juillet 2026), projet VLF4EU
 - **Compétences** : Stack technique complète
 - **Projets** : Projets classés par domaine, en 6 onglets :
   - Hackathon (Hack4Good / ADEME) : EcoPrompt, NeuroChat
@@ -21,6 +21,7 @@ Recherche une **alternance de 3 ans à partir de septembre 2026** en développem
   - Réseaux & cybersécurité : NeoLink Industries, FunkyTown
   - Embarqué & IoT : Worldwide Weather Watcher, Strongbox 3000
   - Data & simulation : Qualité de l'air, Fast & Furious, Escape No Game
+- **Recherche d'alternance** : formation, durée, disponibilité, domaines, lieu, rythme et CV
 - **Contact** : Coordonnées et réseaux
 
 ## Fonctionnalités

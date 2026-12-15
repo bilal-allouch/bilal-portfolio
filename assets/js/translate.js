@@ -17,26 +17,20 @@ const translations = {
     experience: "Expérience",
     skills:     "Compétences",
     projects:   "Projets",
+    alternance: "Alternance",
     contact:    "Contact",
     hire:       "Me contacter",
 
     /* --- Hero --- */
     hi: "Bonjour, je suis",
 
-    descriptionStart:
-      "Étudiant ingénieur informatique au CESI Rouen, actuellement ",
+    heroRole:  "Étudiant ingénieur en informatique | CESI Rouen",
+    heroPitch: "Je cherche une alternance de 3 ans en informatique. Disponible dès maintenant, prêt à signer.",
 
-    descriptionStrong1:
-      "stagiaire XR & Digital Twin Engineering au CESI LINEACT",
 
-    descriptionMiddle:
-      " sur le projet VLF4EU. Je recherche une ",
 
-    descriptionStrong2:
-      "alternance de 3 ans à partir de septembre 2026",
 
-    descriptionEnd:
-      " en développement logiciel et systèmes informatiques.",
+
 
     download:  "Télécharger CV",
     contactme: "Me contacter",
@@ -45,23 +39,24 @@ const translations = {
     aboutTitle: "À propos de moi",
 
     aboutDescription:
-      "Étudiant ingénieur en informatique au CESI Rouen, je maîtrise un large spectre technique : développement logiciel (C/C++, Python, C#), architectures distribuées, réseaux & systèmes, et simulation temps réel (Unity, OPC UA). Actuellement en stage XR & Digital Twin Engineering au CESI LINEACT sur le projet VLF4EU, je recherche une alternance de 3 ans à partir de septembre 2026.",
+      "Arrivé du Liban à Rouen en 2024 pour mes études, j'ai appris à m'adapter vite : nouveau pays, nouvelle façon de travailler, nouvelle langue au quotidien. Je retrouve ce réflexe dans mes projets, du C++ au réseau d'entreprise, d'un hackathon de 24 h à un laboratoire de recherche. Ce qui me motive : comprendre un vrai problème et livrer une solution qui fonctionne.",
 
-    education:    "Années d'étude",
-    expStat:      "Année d'expérience",
-    projectsDone: "Projets réalisés",
+    projectsDone: "projets réalisés",
+    statLabValue: "3 mois",
+    statLab: "en laboratoire de recherche",
+    statHackathon: "de hackathon",
 
     /* --- Section Expérience --- */
     experienceTitle:    "Expérience",
     experienceSubtitle: "Mon parcours professionnel.",
 
-    expRole:    "Stagiaire | XR & Digital Twin Engineering",
-    expCompany: "CESI LINEACT | Projet VLF4EU",
-    expPeriod:  "2026 | En cours (fin prévue : 31/07/2026)",
+    expRole:    "Stagiaire XR & Digital Twin",
+    expCompany: "CESI LINEACT, laboratoire de recherche",
+    expPeriod:  "Avril à juillet 2026",
 
-    expMission1: "Refactoring et restructuration d'une architecture logicielle Unity vers un design modulaire et extensible",
-    expMission2: "Conception et intégration de composants temps réel au sein d'un système de jumeau numérique XR",
-    expMission3: "Contribution au déploiement d'une architecture distribuée en environnement industriel (Docker, API REST, OPC UA)",
+    expMission1: "Migration du jumeau numérique d'un bras robotique (Unity) de l'API DTAPI V1 vers la V2.",
+    expMission2: "Correction de bugs dans le pilotage du robot et la communication avec la pince.",
+    expMission3: "Travail dans le cadre du projet européen VLF4EU, avec OPC UA et GitLab.",
 
     /* --- Section Compétences --- */
     skillsTitle:    "Mes compétences",
@@ -197,11 +192,27 @@ const translations = {
     pEscapeDesc:
       "Preuve de concept de transmission d'un message par son haute fréquence : chaîne émission/réception, filtrage et analyse fréquentielle.",
 
+    /* --- Section Recherche d'alternance --- */
+    altTitle: "Recherche d'alternance",
+    altTrainingLabel: "Formation",
+    altTraining: "Cycle ingénieur informatique, CESI Rouen (2026-2029)",
+    altDurationLabel: "Durée",
+    altDuration: "3 ans",
+    altAvailabilityLabel: "Disponibilité",
+    altAvailability: "Dès maintenant, prêt à signer",
+    altFieldsLabel: "Domaines",
+    altFields: "Développement logiciel, web, systèmes et réseaux",
+    altLocationLabel: "Lieu",
+    altLocation: "Rouen et alentours",
+    altRhythmLabel: "Rythme",
+    altRhythmFallback: "Calendrier disponible sur demande",
+    altDownload: "Télécharger mon CV",
+
     /* --- Section Contact --- */
     contactTitle:        "Contact",
-    contactSubtitle:     "Retrouvez ici mes coordonnées pour échanger au sujet d'une alternance en informatique.",
+    contactSubtitle:     "Pour parler d'une alternance, écrivez-moi ou appelez-moi.",
     contactInfoTitle:    "Coordonnées",
-    contactInfoSubtitle: "Actuellement en stage jusqu'au 31/07/2026. Recherche une alternance à partir de septembre 2026.",
+    contactInfoSubtitle: "Disponible dès maintenant pour une alternance de 3 ans.",
 
     emailLabel:    "Email",
     phoneLabel:    "Téléphone",
@@ -221,26 +232,20 @@ const translations = {
     experience: "Experience",
     skills:     "Skills",
     projects:   "Projects",
+    alternance: "Work-study",
     contact:    "Contact",
     hire:       "Contact Me",
 
     /* --- Hero --- */
     hi: "Hi, I'm",
 
-    descriptionStart:
-      "Computer engineering student at CESI Rouen, currently a ",
+    heroRole:  "Computer engineering student | CESI Rouen",
+    heroPitch: "I am looking for a 3-year work-study position in computer science. Available now, ready to sign.",
 
-    descriptionStrong1:
-      "XR & Digital Twin Engineering intern at CESI LINEACT",
 
-    descriptionMiddle:
-      " on the VLF4EU project. I am looking for a ",
 
-    descriptionStrong2:
-      "3-year work-study program starting September 2026",
 
-    descriptionEnd:
-      " in software development and information systems.",
+
 
     download:  "Download CV",
     contactme: "Contact Me",
@@ -249,23 +254,24 @@ const translations = {
     aboutTitle: "About Me",
 
     aboutDescription:
-      "Computer engineering student at CESI Rouen, I have a broad technical skillset: software development (C/C++, Python, C#), distributed architectures, networks & systems, and real-time simulation (Unity, OPC UA). Currently doing an XR & Digital Twin Engineering internship at CESI LINEACT on the VLF4EU project, I am looking for a 3-year work-study program starting September 2026.",
+      "I moved from Lebanon to Rouen in 2024 for my studies and learned to adapt quickly: a new country, a new way of working, a new language every day. I bring that same reflex to my projects, from C++ to enterprise networks, from a 24-hour hackathon to a research lab. What drives me: understanding a real problem and delivering a solution that works.",
 
-    education:    "Years of Study",
-    expStat:      "Year of Experience",
-    projectsDone: "Projects Completed",
+    projectsDone: "projects completed",
+    statLabValue: "3 months",
+    statLab: "in a research lab",
+    statHackathon: "hackathon",
 
     /* --- Experience --- */
     experienceTitle:    "Experience",
     experienceSubtitle: "My professional background.",
 
-    expRole:    "Intern | XR & Digital Twin Engineering",
-    expCompany: "CESI LINEACT | VLF4EU Project",
-    expPeriod:  "2026 | Ongoing (end: 31/07/2026)",
+    expRole:    "XR & Digital Twin Intern",
+    expCompany: "CESI LINEACT, research lab",
+    expPeriod:  "April to July 2026",
 
-    expMission1: "Refactoring and restructuring of a Unity software architecture toward a modular and extensible design",
-    expMission2: "Design and integration of real-time components within an XR digital twin system",
-    expMission3: "Contribution to the deployment of a distributed architecture in an industrial environment (Docker, API REST, OPC UA)",
+    expMission1: "Migrated the digital twin of a robotic arm (Unity) from the DTAPI V1 API to V2.",
+    expMission2: "Fixed bugs in the robot control and in the communication with the gripper.",
+    expMission3: "Worked within the European VLF4EU project, using OPC UA and GitLab.",
 
     /* --- Skills --- */
     skillsTitle:    "My Skills",
@@ -401,11 +407,27 @@ const translations = {
     pEscapeDesc:
       "Proof of concept for sending a message through high-frequency sound: transmit/receive chain, filtering and frequency analysis.",
 
+    /* --- Work-study search --- */
+    altTitle: "Work-study search",
+    altTrainingLabel: "Program",
+    altTraining: "Computer engineering degree, CESI Rouen (2026-2029)",
+    altDurationLabel: "Duration",
+    altDuration: "3 years",
+    altAvailabilityLabel: "Availability",
+    altAvailability: "Available now, ready to sign",
+    altFieldsLabel: "Fields",
+    altFields: "Software development, web, systems and networks",
+    altLocationLabel: "Location",
+    altLocation: "Rouen and surrounding area",
+    altRhythmLabel: "Schedule",
+    altRhythmFallback: "Schedule available on request",
+    altDownload: "Download my CV",
+
     /* --- Contact --- */
     contactTitle:        "Contact",
-    contactSubtitle:     "Here are my contact details to discuss a work-study opportunity in computer science.",
+    contactSubtitle:     "To talk about a work-study position, email or call me.",
     contactInfoTitle:    "Contact Information",
-    contactInfoSubtitle: "Currently doing an internship until 31/07/2026. Looking for a work-study program starting September 2026.",
+    contactInfoSubtitle: "Available now for a 3-year work-study position.",
 
     emailLabel:    "Email",
     phoneLabel:    "Phone",
